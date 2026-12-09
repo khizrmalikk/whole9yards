@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio manager sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Neue Haas';font-weight:300;src:url(../../public/fonts/NeueHaasDisplayLight.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:400;src:url(../../public/fonts/NeueHaasDisplayRoman.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:500;src:url(../../public/fonts/NeueHaasDisplayMediu.ttf)}
+body{margin:0;background:#fafaf7}
+a{color:#1b1a17}a:hover{color:#4a3323}
+@keyframes settle{from{transform:scale(1.12)} }
+@keyframes fade{from{opacity:0;transform:translateY(16px)} }
+.settle{animation:settle 2.4s cubic-bezier(.16,1,.3,1) both}.fade{animation:fade .9s cubic-bezier(.16,1,.3,1) .2s both}
+.field:focus{border-color:rgba(27,26,23,.6);box-shadow:0 0 0 4px rgba(194,146,74,.2);outline:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important} }
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 900px; background: #fafaf7; color: #1b1a17; font-family: 'Neue Haas', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased">
+
+<div style="position: relative; flex: 1 1 480px; min-height: 320px; overflow: hidden; background: #151310">
+<img class="settle" src="../../public/bgs/UC_06123.JPG" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(21, 19, 16, 0.7), transparent 55%)"></div>
+<img src="../assets/wordmark-chalk.svg" alt="The Whole 9 Yards" style="position: absolute; left: 40px; bottom: 40px; width: 62%; height: auto">
+</div>
+
+<div style="flex: 1 1 480px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: 32px clamp(24px, 4vw, 48px)">
+<a href="Main.dc.html" aria-label="Back to the site" style="display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px"><img src="../assets/mark-ink.svg" alt="" style="display: block; height: 28px; width: auto"></a>
+
+<form class="fade" style="width: 100%; max-width: 384px; margin: 0 auto">
+<h1 style="margin: 0; font-size: 48px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 300">Portfolio manager</h1>
+<p style="margin: 12px 0 0; color: #6f6c65">Sign in to add projects, upload photos and choose what the site shows.</p>
+<label for="password" style="display: block; margin: 32px 0 6px; font-size: 14.5px; font-weight: 500">Password</label>
+<div style="position: relative">
+<input class="field" id="password" type="password" autocomplete="current-password" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 48px 0 16px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit; font-size: 16px">
+<button type="button" aria-label="Show password" style="position: absolute; top: 2px; right: 2px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: #6f6c65; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+</div>
+<a href="Manager.dc.html" style="display: flex; align-items: center; justify-content: center; height: 48px; margin-top: 20px; border-radius: 999px; background: #1b1a17; color: #fafaf7; font-size: 15px; font-weight: 500; text-decoration: none">Sign in</a>
+</form>
+
+<p style="margin: 0; font-size: 14px; color: #6f6c65">The Whole 9 Yards, studio access only.</p>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

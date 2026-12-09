@@ -1,165 +1,149 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
-@font-face {
-  font-family: "NeueHaasDisplay";
-  src: url("/fonts/NeueHaasDisplayThin.ttf") format("truetype");
-  font-weight: 100;
-  font-style: normal;
+/*
+ * The Whole 9 Yards: design tokens
+ *
+ * Palette is taken from the studio's own rooms: chalky plaster walls,
+ * walnut joinery, and the warm glow of a pendant lamp.
+ */
+@theme {
+  --font-sans: var(--font-neue-haas), "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --color-chalk: #fafaf7; /* page */
+  --color-limewash: #efeee9; /* panels, image placeholders */
+  --color-stone: #dcdad2; /* hairlines on light, quiet fills */
+  --color-smoke: #6f6c65; /* secondary text */
+  --color-ink: #1b1a17; /* text */
+  --color-walnut: #4a3323; /* emphasis, hovers */
+  --color-lamp: #c2924a; /* the one warm accent, used sparingly */
+  --color-night: #151310; /* footer and dark moments */
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-@font-face {
-  font-family: "NeueHaasDisplay";
-  src: url("/fonts/NeueHaasDisplayLight.ttf") format("truetype");
+/* Type scale. Display sizes are fluid, and set light and tight. */
+@utility display-xl {
+  font-size: clamp(3rem, 9.4vw, 11rem);
+  line-height: 0.92;
+  letter-spacing: -0.042em;
+  word-spacing: 0.07em;
   font-weight: 300;
-  font-style: light;
+  text-wrap: balance;
 }
-
-@font-face {
-  font-family: "NeueHaasDisplay";
-  src: url("/fonts/NeueHaasDisplayRoman.ttf") format("truetype");
+@utility display-lg {
+  font-size: clamp(2.5rem, 6.2vw, 6.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.038em;
+  word-spacing: 0.06em;
+  font-weight: 300;
+  text-wrap: balance;
+}
+@utility display-md {
+  font-size: clamp(1.9rem, 3.7vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  word-spacing: 0.05em;
+  font-weight: 300;
+}
+@utility display-sm {
+  font-size: clamp(1.45rem, 2.3vw, 2.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+  font-weight: 300;
+}
+@utility lead {
+  font-size: clamp(1.2rem, 1.75vw, 1.7rem);
+  line-height: 1.32;
+  letter-spacing: -0.012em;
   font-weight: 400;
-  font-style: roman;
 }
-
-@font-face {
-  font-family: "NeueHaasDisplay";
-  src: url("/fonts/NeueHaasDisplayMediu.ttf") format("truetype");
-  font-weight: 500;
-  font-style: medium;
+@utility note {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  letter-spacing: 0.005em;
 }
-
-@font-face {
-  font-family: "NeueHaasDisplay";
-  src: url("/fonts/NeueHaasDisplayBold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: bold;
-}
-
-@font-face {
-  font-family: "NeueHaasDisplay";
-  src: url("/fonts/NeueHaasDisplayBlack.ttf") format("truetype");
-  font-weight: 900;
-  font-style: black;
-}
-
-
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-}
-
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* Page gutter shared by every section. */
+@utility gutter {
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  html {
+    background: var(--color-chalk);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
   body {
-    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    letter-spacing: 0.006em;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-chalk);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lamp);
+    outline-offset: 3px;
+  }
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Underline that draws in from the left on hover. */
+@utility link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.5s var(--ease-expo);
+  padding-bottom: 2px;
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Lenis smooth scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Hide scrollbars on horizontal strips without disabling scroll. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

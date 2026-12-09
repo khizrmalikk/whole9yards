@@ -1,48 +1,34 @@
-import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
-import { NextResponse } from 'next/server';
+import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
+import { NextResponse } from "next/server";
+import { isAuthenticated } from "@/lib/auth";
 
+/**
+ * Issues short-lived tokens so the browser can upload straight to Vercel
+ * Blob (this sidesteps the 4.5 MB limit on serverless request bodies).
+ * Only a signed-in manager can get a token.
+ */
 export async function POST(request: Request): Promise<NextResponse> {
   const body = (await request.json()) as HandleUploadBody;
 
   try {
-    const jsonResponse = await handleUpload({
+    const response = await handleUpload({
       body,
       request,
-      onBeforeGenerateToken: async (
-        pathname: string,
-        /* clientPayload?: string, */
-      ) => {
-        // Generate a client token for the browser to upload the file
-        // For now, we'll allow all uploads - in production you'd want authentication
-        
+      onBeforeGenerateToken: async () => {
+        if (!(await isAuthenticated())) {
+          throw new Error("Sign in again to upload images.");
+        }
         return {
-          allowedContentTypes: ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'],
-          tokenPayload: JSON.stringify({
-            // optional, sent to your server on upload completion
-            uploadTime: new Date().toISOString(),
-          }),
+          allowedContentTypes: ["image/jpeg", "image/png", "image/webp"],
+          maximumSizeInBytes: 15 * 1024 * 1024,
         };
       },
-      onUploadCompleted: async ({ blob, tokenPayload }) => {
-        // Get notified of client upload completion
-        console.log('blob upload completed', blob, tokenPayload);
-        
-        try {
-          // You can add any post-upload logic here
-          // For example, save to database, send notifications, etc.
-          console.log('File uploaded successfully:', blob.url);
-        } catch (error) {
-          console.error('Error in upload completion handler:', error);
-        }
+      onUploadCompleted: async () => {
+        // Nothing to do: the editor stores the returned URL on the project.
       },
     });
-
-    return NextResponse.json(jsonResponse);
+    return NextResponse.json(response);
   } catch (error) {
-    console.error('Upload error:', error);
-    return NextResponse.json(
-      { error: (error as Error).message },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: (error as Error).message }, { status: 400 });
   }
-} 
+}
