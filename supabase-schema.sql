@@ -1,65 +1,47 @@
--- Create the projects table
-CREATE TABLE IF NOT EXISTS public.projects (
-    id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
-    title VARCHAR(255) NOT NULL,
-    description TEXT NOT NULL,
-    category VARCHAR(50) NOT NULL CHECK (category IN ('Residential', 'Commercial', 'Holiday Homes')),
-    type VARCHAR(100) NOT NULL,
-    size VARCHAR(100) NOT NULL,
-    location VARCHAR(255) NOT NULL,
-    thumbnail TEXT NOT NULL,
-    pictures TEXT[] DEFAULT '{}',
-    created_at TIMESTAMPTZ DEFAULT NOW(),
-    updated_at TIMESTAMPTZ DEFAULT NOW()
+-- The Whole 9 Yards: full schema for a NEW Supabase project.
+-- If the projects table already exists, run supabase-migration-2026.sql instead.
+
+create table if not exists public.projects (
+    id uuid default gen_random_uuid() primary key,
+    title varchar(255) not null,
+    description text not null,
+    category varchar(50) not null check (category in ('Residential', 'Commercial', 'Holiday Homes')),
+    type varchar(100) not null default '',
+    size varchar(100) not null default '',
+    location varchar(255) not null default '',
+    thumbnail text not null default '',
+    pictures text[] default '{}',
+    year text not null default '',
+    status text not null default 'published' check (status in ('draft', 'published')),
+    featured boolean not null default false,
+    sort_order integer not null default 0,
+    created_at timestamptz default now(),
+    updated_at timestamptz default now()
 );
 
--- Create an index on category for faster filtering
-CREATE INDEX IF NOT EXISTS idx_projects_category ON public.projects(category);
+create index if not exists idx_projects_category on public.projects (category);
+create index if not exists idx_projects_sort_order on public.projects (sort_order, created_at desc);
 
--- Create an index on created_at for faster sorting
-CREATE INDEX IF NOT EXISTS idx_projects_created_at ON public.projects(created_at);
+-- Row level security: the public key can only read published projects.
+-- The site writes through its server with SUPABASE_SERVICE_ROLE_KEY,
+-- which bypasses these policies.
+alter table public.projects enable row level security;
 
--- Enable Row Level Security (RLS)
-ALTER TABLE public.projects ENABLE ROW LEVEL SECURITY;
+drop policy if exists "Public can read published projects" on public.projects;
+create policy "Public can read published projects" on public.projects
+    for select using (status = 'published');
 
--- Create a policy that allows public read access
-CREATE POLICY "Allow public read access" ON public.projects
-    FOR SELECT USING (true);
+-- Keep updated_at current.
+create or replace function public.handle_updated_at()
+returns trigger as $$
+begin
+    new.updated_at = now();
+    return new;
+end;
+$$ language plpgsql;
 
--- Create a policy that allows authenticated users to insert, update, and delete
--- You can modify this based on your authentication requirements
-CREATE POLICY "Allow authenticated users to manage projects" ON public.projects
-    FOR ALL USING (auth.role() = 'authenticated');
-
--- Create a function to automatically update the updated_at timestamp
-CREATE OR REPLACE FUNCTION public.handle_updated_at()
-RETURNS TRIGGER AS $$
-BEGIN
-    NEW.updated_at = NOW();
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
--- Create a trigger to automatically update the updated_at column
-CREATE TRIGGER set_updated_at
-    BEFORE UPDATE ON public.projects
-    FOR EACH ROW
-    EXECUTE FUNCTION public.handle_updated_at();
-
--- Storage bucket setup (run this in Supabase dashboard or via SQL editor)
--- Note: This needs to be run in the Supabase dashboard as it requires special permissions
-
-/*
--- Create storage bucket for project images
-INSERT INTO storage.buckets (id, name, public) 
-VALUES ('project-images', 'project-images', true);
-
--- Allow public access to view images
-CREATE POLICY "Public Access" ON storage.objects FOR SELECT USING (bucket_id = 'project-images');
-
--- Allow authenticated users to upload images
-CREATE POLICY "Authenticated users can upload images" ON storage.objects FOR INSERT WITH CHECK (bucket_id = 'project-images' AND auth.role() = 'authenticated');
-
--- Allow authenticated users to delete images
-CREATE POLICY "Authenticated users can delete images" ON storage.objects FOR DELETE USING (bucket_id = 'project-images' AND auth.role() = 'authenticated');
-*/ 
+drop trigger if exists set_updated_at on public.projects;
+create trigger set_updated_at
+    before update on public.projects
+    for each row
+    execute function public.handle_updated_at();

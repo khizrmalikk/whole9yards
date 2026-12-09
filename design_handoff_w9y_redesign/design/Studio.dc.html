@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Studio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Neue Haas';font-weight:100;src:url(../../public/fonts/NeueHaasDisplayThin.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:300;src:url(../../public/fonts/NeueHaasDisplayLight.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:400;src:url(../../public/fonts/NeueHaasDisplayRoman.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:500;src:url(../../public/fonts/NeueHaasDisplayMediu.ttf)}
+body{margin:0;background:#fafaf7}
+a{color:#1b1a17}a:hover{color:#4a3323}
+@keyframes rise{from{transform:translateY(112%)} }
+@keyframes fade{from{opacity:0;transform:translateY(28px)} }
+@keyframes blind{from{clip-path:inset(100% 0 0 0)} }
+@keyframes ink{to{background-position:0 0} }
+.rise{display:inline-block;animation:rise 1.1s cubic-bezier(.16,1,.3,1) both}
+.ph{animation:blind 1.4s cubic-bezier(.76,0,.24,1) both}
+.live .sv{animation:fade linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+.live .ink{background:linear-gradient(90deg,#1b1a17 50%,#cfcdc5 50%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ink linear both;animation-timeline:view();animation-range:entry 35% cover 62%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important} }
+</style>
+</helmet>
+<div style="display: flex; flex-direction: column; min-height: 100vh; background: #fafaf7; color: #1b1a17; font-family: 'Neue Haas', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased">
+<dc-import name="SiteHeader" current="studio" hint-size="100%,76px"></dc-import>
+
+<header style="padding: clamp(56px, 7vw, 100px) clamp(20px, 4vw, 64px) 0">
+<h1 style="margin: 0; font-size: clamp(48px, 9.4vw, 172px); line-height: 0.92; letter-spacing: -0.042em; word-spacing: 0.07em; font-weight: 300">
+<span style="display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em"><span class="rise" style="animation-delay: 0.1s">Understated</span></span>
+<span style="display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em"><span class="rise" style="animation-delay: 0.2s">interiors with soul,</span></span>
+<span style="display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em"><span class="rise" style="animation-delay: 0.3s">crafted with rigour.</span></span>
+</h1>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 8vw; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 64px) 0">
+<div class="ph" style="flex: 5 1 300px; aspect-ratio: 4 / 5; overflow: hidden; background: #efeee9; animation-delay: 0.35s"><img src="../../public/bgs/UC_06048.JPG" alt="Shelving styled with ceramics, carved timber and plants" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<div style="flex: 6 1 360px; margin-top: clamp(0px, 14vw, 200px)">
+<div class="ph" style="aspect-ratio: 3 / 2; overflow: hidden; background: #efeee9; animation-delay: 0.5s"><img src="../../public/bgs/UC_06123.JPG" alt="Timber pendant lights washing a dark plaster wall" style="display: block; width: 100%; height: 100%; object-fit: cover"></div>
+<p style="margin: 48px 0 0; max-width: 46ch; color: #6f6c65">Inspired by wabi-sabi, we balance imperfect textures with tailored detailing, so every space is livable, tactile and deeply personal.</p>
+</div>
+</section>
+
+<section style="padding: clamp(112px, 13vw, 192px) clamp(20px, 4vw, 64px)">
+<p style="margin: 0 auto; max-width: 1180px; font-size: clamp(30px, 3.7vw, 60px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 300"><span class="ink">The Whole 9 Yards designs homes, hospitality concepts and rentals that feel collected over time. We listen intently, study how you live, and translate that into calm, refined rooms.</span></p>
+</section>
+
+<section style="padding: 0 clamp(20px, 4vw, 64px) clamp(112px, 12vw, 176px)">
+<h2 class="sv" style="margin: 0; font-size: clamp(40px, 6.2vw, 104px); line-height: 0.98; letter-spacing: -0.038em; font-weight: 300">How we work</h2>
+<div style="margin-top: clamp(56px, 6vw, 80px); border-top: 1px solid rgba(27, 26, 23, 0.14)">
+<div class="sv" style="display: flex; flex-wrap: wrap; gap: 16px 64px; padding: 52px 0; border-bottom: 1px solid rgba(27, 26, 23, 0.14)"><h3 style="margin: 0; flex: 1 1 420px; font-size: clamp(30px, 3.7vw, 60px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 300">A bespoke partnership</h3><p style="margin: 0; flex: 1 1 420px; max-width: 540px; font-size: clamp(19px, 1.75vw, 27px); line-height: 1.32; color: #6f6c65">We keep the studio intentionally small so every client works directly with Sana, from mood boards and sourcing to the final styling day.</p></div>
+<div class="sv" style="display: flex; flex-wrap: wrap; gap: 16px 64px; padding: 52px 0; border-bottom: 1px solid rgba(27, 26, 23, 0.14)"><h3 style="margin: 0; flex: 1 1 420px; font-size: clamp(30px, 3.7vw, 60px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 300">Layered materiality</h3><p style="margin: 0; flex: 1 1 420px; max-width: 540px; font-size: clamp(19px, 1.75vw, 27px); line-height: 1.32; color: #6f6c65">Our wabi-sabi lens pairs limewash, raw timber, handmade textiles and curated art to create soulful rooms that feel collected rather than staged.</p></div>
+<div class="sv" style="display: flex; flex-wrap: wrap; gap: 16px 64px; padding: 52px 0; border-bottom: 1px solid rgba(27, 26, 23, 0.14)"><h3 style="margin: 0; flex: 1 1 420px; font-size: clamp(30px, 3.7vw, 60px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 300">Purposeful furnishing</h3><p style="margin: 0; flex: 1 1 420px; max-width: 540px; font-size: clamp(19px, 1.75vw, 27px); line-height: 1.32; color: #6f6c65">We mix heirloom-quality pieces with vintage finds, reupholster what you love, and source statement items that add character without visual noise.</p></div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 56px 24px; padding: 0 clamp(20px, 4vw, 64px) clamp(112px, 12vw, 176px)">
+<div class="sv" style="flex: 1 1 220px"><p style="margin: 0; font-size: clamp(56px, 8vw, 136px); line-height: 0.9; letter-spacing: -0.05em; font-weight: 100">10+</p><p style="margin: 12px 0 0; max-width: 16ch; color: #6f6c65">Years crafting interiors</p></div>
+<div class="sv" style="flex: 1 1 220px"><p style="margin: 0; font-size: clamp(56px, 8vw, 136px); line-height: 0.9; letter-spacing: -0.05em; font-weight: 100">120</p><p style="margin: 12px 0 0; max-width: 16ch; color: #6f6c65">Completed spaces</p></div>
+<div class="sv" style="flex: 1 1 220px"><p style="margin: 0; font-size: clamp(56px, 8vw, 136px); line-height: 0.9; letter-spacing: -0.05em; font-weight: 100">12</p><p style="margin: 12px 0 0; max-width: 16ch; color: #6f6c65">Boutique builds each year</p></div>
+<div class="sv" style="flex: 1 1 220px"><p style="margin: 0; font-size: clamp(56px, 8vw, 136px); line-height: 0.9; letter-spacing: -0.05em; font-weight: 100">350+</p><p style="margin: 12px 0 0; max-width: 16ch; color: #6f6c65">Custom pieces sourced</p></div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 32px 64px; margin: 0 clamp(20px, 4vw, 64px); padding: clamp(96px, 10vw, 144px) 0; border-top: 1px solid rgba(27, 26, 23, 0.14)">
+<p style="margin: 0; flex: 1 1 240px; color: #6f6c65">Founder</p>
+<div style="flex: 2 1 520px">
+<h2 class="sv" style="margin: 0; font-size: clamp(40px, 6.2vw, 104px); line-height: 0.98; letter-spacing: -0.038em; font-weight: 300">Sana Malik</h2>
+<p style="margin: 32px 0 0; max-width: 44ch; font-size: clamp(19px, 1.75vw, 27px); line-height: 1.32; color: #6f6c65">Sana founded The Whole 9 Yards in Dubai and leads every project personally. The studio stays small by choice, so the person you meet at the first conversation is the person styling the shelves on the last day.</p>
+</div>
+</section>
+
+<div style="margin-top: auto"><dc-import name="SiteFooter" hint-size="100%,910px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4950}}'>
+class Component extends DCLogic {
+componentDidMount() {
+// Scroll-linked motion only switches on when the page really scrolls.
+const root = document.documentElement;
+this.sync = () => root.classList.toggle('live', root.scrollHeight > window.innerHeight + 120);
+this.sync();
+window.addEventListener('resize', this.sync);
+}
+componentWillUnmount() {
+window.removeEventListener('resize', this.sync);
+}
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

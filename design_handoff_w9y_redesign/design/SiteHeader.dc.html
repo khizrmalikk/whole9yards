@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Neue Haas';font-weight:400;src:url(../../public/fonts/NeueHaasDisplayRoman.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:500;src:url(../../public/fonts/NeueHaasDisplayMediu.ttf)}
+body{margin:0}
+</style>
+</helmet>
+<header style="position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; box-sizing: border-box; min-height: 76px; padding: 14px clamp(20px, 4vw, 64px); background: rgba(250, 250, 247, 0.88); backdrop-filter: blur(12px); font-family: 'Neue Haas', 'Helvetica Neue', Arial, sans-serif; color: #1b1a17">
+<a href="Main.dc.html" aria-label="The Whole 9 Yards, home" style="display: flex; align-items: center; min-height: 44px">
+<img src="../assets/mark-ink.svg" alt="" style="height: 28px; width: auto; display: block">
+</a>
+<nav aria-label="Main" style="display: flex; align-items: center; gap: clamp(18px, 2.5vw, 36px); font-size: 15px">
+<a href="Work.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #1b1a17; text-decoration: none; box-shadow: inset 0 -1px 0 {{workLine}}">Work</a>
+<a href="Studio.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #1b1a17; text-decoration: none; box-shadow: inset 0 -1px 0 {{studioLine}}">Studio</a>
+<a href="Contact.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #1b1a17; color: #fafaf7; font-size: 14.5px; font-weight: 500; text-decoration: none">Start a project</a>
+</nav>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"current":{"editor":"enum","options":["home","work","studio","contact"],"default":"home"},"$preview":{"width":1440,"height":76}}'>
+class Component extends DCLogic {
+renderVals() {
+const current = this.props.current ?? 'home';
+return {
+workLine: current === 'work' ? '#1b1a17' : 'transparent',
+studioLine: current === 'studio' ? '#1b1a17' : 'transparent'
+};
+}
+}
+</script>
+</body>
+</html>

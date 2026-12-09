@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Whole 9 Yards
 
-## Getting Started
+Website and portfolio manager for The Whole 9 Yards, an interior design studio in Dubai.
 
-First, run the development server:
+- **Site**: Home, Work, a page per project, Studio, Contact
+- **Portfolio manager**: `/portfolio-manager`, where the studio adds projects and photos
+
+Built with Next.js 15 (App Router), Tailwind CSS 4, Motion and Lenis. Projects live in Supabase, photos in Vercel Blob.
+
+## Run it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set these in `.env.local` for local work and in Vercel for the live site.
 
-## Learn More
+| Variable                        | Needed for             | Notes                                                                  |
+| ------------------------------- | ---------------------- | ---------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`      | Projects               | Supabase project URL                                                   |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Projects               | Public key. Used if no service-role key is set                         |
+| `SUPABASE_SERVICE_ROLE_KEY`     | Projects (recommended) | Server-only key. Lets the manager save even with strict database rules |
+| `PORTFOLIO_MANAGER_PASSWORD`    | Manager login          | The password Sana types. Changing it signs everyone out                |
+| `BLOB_READ_WRITE_TOKEN`         | Photo uploads          | From the Vercel Blob store                                             |
 
-To learn more about Next.js, take a look at the following resources:
+Without the Supabase variables the site still runs: projects are kept in `.data/projects.json` on your machine, which is handy for trying things out.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Database
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- New Supabase project: run `supabase-schema.sql`.
+- Existing project from the old site: run `supabase-migration-2026.sql`. It adds drafts, featured projects, manual ordering and completion year.
 
-## Deploy on Vercel
+Until the migration is run the site keeps working, but those four features have nowhere to save.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## How the site decides what to show
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Only **published** projects appear on the site. Drafts can be previewed from the manager.
+- **Starred** projects appear in Selected work on the home page. The first one is the opening image.
+- Project order everywhere follows the order of the rows in the manager.
+- If the database is empty or unreachable, the site shows the placeholder projects in `src/lib/sample-projects.ts` so the layout never collapses. They are not listed in the sitemap.
+
+## Where things are
+
+```
+src/app/(site)/            Public pages (share the header, footer and motion)
+src/app/portfolio-manager/ The manager
+src/app/api/               Login, projects, photo upload
+src/components/motion/     Reusable animation pieces (reveals, parallax, page transition…)
+src/components/home|work|site/  Page sections
+src/components/manager/    Manager screens
+src/lib/site.ts            All site copy and contact details in one place
+src/lib/projects.ts        Reading and writing projects
+src/lib/auth.ts            Manager login
+src/app/globals.css        Colours, type scale and other design tokens
+```
+
+To change wording, contact details or the studio figures, edit `src/lib/site.ts`.
+
+## Motion
+
+Every animation respects the visitor's reduced-motion setting. The intro plays once per browser session.
