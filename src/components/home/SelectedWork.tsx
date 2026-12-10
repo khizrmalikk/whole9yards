@@ -2,7 +2,8 @@
 
 import { useReduced } from "@/components/motion/useReduced";
 import Image from "next/image";
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "motion/react";
+import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { TransitionLink } from "@/components/motion/Transition";
 import { ButtonLink } from "@/components/site/Button";
@@ -18,6 +19,8 @@ export function SelectedWork({ projects, total }: { projects: Project[]; total: 
   const trackRef = useRef<HTMLDivElement>(null);
   const reduced = useReduced();
   const [distance, setDistance] = useState(0);
+  // Mobile-only: hide the "swipe" hint once the visitor scrolls the row.
+  const [swiped, setSwiped] = useState(false);
 
   // How far the track must travel so its last card ends at the right edge.
   useEffect(() => {
@@ -60,6 +63,7 @@ export function SelectedWork({ projects, total }: { projects: Project[]; total: 
         )}
       >
         <div
+          onScroll={() => setSwiped(true)}
           className={cn(
             "no-scrollbar flex",
             !pinned &&
@@ -77,6 +81,31 @@ export function SelectedWork({ projects, total }: { projects: Project[]; total: 
                 A few recent spaces. Each one started with a conversation about how its owner wanted
                 to live or work.
               </p>
+              <AnimatePresence>
+                {!swiped && (
+                  <motion.p
+                    className="note mt-8 flex items-center gap-2 text-smoke md:hidden"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.4 }}
+                  >
+                    Swipe to see the projects
+                    <motion.span
+                      aria-hidden
+                      className="inline-flex"
+                      animate={reduced ? undefined : { x: [0, 7, 0] }}
+                      transition={
+                        reduced
+                          ? undefined
+                          : { repeat: Infinity, duration: 1.5, ease: "easeInOut" }
+                      }
+                    >
+                      <ArrowRight size={16} strokeWidth={1.5} />
+                    </motion.span>
+                  </motion.p>
+                )}
+              </AnimatePresence>
             </div>
 
             {projects.map((project, index) => {
