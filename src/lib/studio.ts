@@ -43,7 +43,24 @@ export function missingStudioDetails(): string[] {
   return missing;
 }
 
-/** True when every private detail is set, so a PDF can be produced. */
+/** True when every private detail is set, so an invoice PDF can be produced. */
 export function studioReady(): boolean {
   return missingStudioDetails().length === 0;
+}
+
+/**
+ * A quotation prints only the bank details, not the TRN, so it needs the IBAN
+ * and account name set but not the TRN.
+ */
+export function missingQuotationStudioDetails(): string[] {
+  const studio = getStudioDetails();
+  const missing: string[] = [];
+  if (!studio.iban) missing.push("STUDIO_IBAN");
+  if (!studio.accountName) missing.push("STUDIO_ACCOUNT_NAME");
+  return missing;
+}
+
+/** True when a quotation PDF can be produced. */
+export function quotationStudioReady(): boolean {
+  return missingQuotationStudioDetails().length === 0;
 }

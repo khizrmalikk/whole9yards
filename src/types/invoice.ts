@@ -28,6 +28,9 @@ export interface Invoice {
   clientAddress: string;
   clientTrn: string;
 
+  /** The quotation this invoice was created from, if any. */
+  quotationId: string | null;
+
   project: string;
   subject: string;
   poNumber: string;
@@ -54,6 +57,7 @@ export type InvoiceInput = {
   clientName: string;
   clientAddress: string;
   clientTrn: string;
+  quotationId: string | null;
   project: string;
   subject: string;
   poNumber: string;

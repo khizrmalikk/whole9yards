@@ -17,6 +17,8 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { GalleryManager } from "@/components/manager/GalleryManager";
 import { ClientsManager } from "@/components/manager/ClientsManager";
 import { InvoicesManager } from "@/components/manager/InvoicesManager";
+import { QuotationsManager } from "@/components/manager/QuotationsManager";
+import type { QuotationPrefill } from "@/components/manager/InvoiceEditor";
 import { ProjectEditor } from "@/components/manager/ProjectEditor";
 import {
   ConfirmDialog,
@@ -32,10 +34,11 @@ import { CATEGORIES, type Category, type Project } from "@/types/project";
 import type { GalleryImage } from "@/types/gallery";
 import type { Client } from "@/types/client";
 import type { Invoice } from "@/types/invoice";
+import type { Quotation } from "@/types/quotation";
 import type { StudioDetails } from "@/lib/studio";
 import { cn } from "@/lib/utils";
 
-type View = "projects" | "gallery" | "invoices" | "clients";
+type View = "projects" | "gallery" | "quotations" | "invoices" | "clients";
 
 type ManagerProps = {
   initialProjects: Project[];
@@ -48,11 +51,15 @@ type ManagerProps = {
   clientsLoadError: string | null;
   initialInvoices: Invoice[];
   invoicesLoadError: string | null;
-  /** Studio details for the invoice preview; private fields may be blank. */
+  initialQuotations: Quotation[];
+  quotationsLoadError: string | null;
+  /** Studio details for the invoice/quotation preview; private fields may be blank. */
   studio: StudioDetails;
-  /** Which private studio env vars are still unset (blocks PDF download). */
+  /** Which private studio env vars block an invoice PDF (TRN, IBAN, account name). */
   studioMissing: string[];
-  /** Whether a Supabase service-role key is set for invoices/clients. */
+  /** Which block a quotation PDF (IBAN, account name only). */
+  quotationStudioMissing: string[];
+  /** Whether a Supabase service-role key is set for invoices/clients/quotations. */
   hasInvoiceDatabase: boolean;
 };
 
@@ -80,8 +87,11 @@ function ManagerInner({
   clientsLoadError,
   initialInvoices,
   invoicesLoadError,
+  initialQuotations,
+  quotationsLoadError,
   studio,
   studioMissing,
+  quotationStudioMissing,
   hasInvoiceDatabase,
 }: ManagerProps) {
   const router = useRouter();
@@ -90,7 +100,10 @@ function ManagerInner({
   const [projects, setProjects] = useState(initialProjects);
   const [clients, setClients] = useState(initialClients);
   const [invoices, setInvoices] = useState(initialInvoices);
+  const [quotations, setQuotations] = useState(initialQuotations);
   const [pendingClientForInvoice, setPendingClientForInvoice] = useState<string | null>(null);
+  const [pendingQuotationForInvoice, setPendingQuotationForInvoice] =
+    useState<QuotationPrefill | null>(null);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"All" | Category>("All");
   const [status, setStatus] = useState<StatusFilter>("all");
@@ -234,6 +247,7 @@ function ManagerInner({
           options={[
             { value: "projects", label: "Projects" },
             { value: "gallery", label: "Gallery" },
+            { value: "quotations", label: "Quotations" },
             { value: "invoices", label: "Invoices" },
             { value: "clients", label: "Clients" },
           ]}
@@ -248,6 +262,23 @@ function ManagerInner({
             uploadsReady={uploadsReady}
             requestConfirm={setConfirm}
           />
+        ) : view === "quotations" ? (
+          <QuotationsManager
+            quotations={quotations}
+            setQuotations={setQuotations}
+            clients={clients}
+            invoices={invoices}
+            studio={studio}
+            studioMissing={quotationStudioMissing}
+            hasDatabase={hasInvoiceDatabase}
+            loadError={quotationsLoadError}
+            requestConfirm={setConfirm}
+            onAddClient={() => setView("clients")}
+            onCreateInvoice={(prefill) => {
+              setPendingQuotationForInvoice(prefill);
+              setView("invoices");
+            }}
+          />
         ) : view === "invoices" ? (
           <InvoicesManager
             invoices={invoices}
@@ -261,6 +292,8 @@ function ManagerInner({
             onAddClient={() => setView("clients")}
             openForClientId={pendingClientForInvoice}
             onConsumed={() => setPendingClientForInvoice(null)}
+            openFromQuotation={pendingQuotationForInvoice}
+            onQuotationConsumed={() => setPendingQuotationForInvoice(null)}
           />
         ) : view === "clients" ? (
           <ClientsManager

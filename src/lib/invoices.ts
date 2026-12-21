@@ -49,6 +49,7 @@ type Row = {
   client_name: string | null;
   client_address: string | null;
   client_trn: string | null;
+  quotation_id: string | null;
   project: string | null;
   subject: string | null;
   po_number: string | null;
@@ -90,6 +91,7 @@ function fromRow(row: Row): Invoice {
     clientName: row.client_name ?? "",
     clientAddress: row.client_address ?? "",
     clientTrn: row.client_trn ?? "",
+    quotationId: row.quotation_id ?? null,
     project: row.project ?? "",
     subject: row.subject ?? "",
     poNumber: row.po_number ?? "",
@@ -121,6 +123,7 @@ function toInsert(input: InvoiceInput) {
     client_name: input.clientName,
     client_address: input.clientAddress,
     client_trn: input.clientTrn,
+    quotation_id: input.quotationId,
     project: input.project,
     subject: input.subject,
     po_number: input.poNumber,

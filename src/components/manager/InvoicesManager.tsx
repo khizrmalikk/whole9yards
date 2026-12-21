@@ -2,7 +2,7 @@
 
 import { Copy, Download, FileText, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { InvoiceEditor } from "@/components/manager/InvoiceEditor";
+import { InvoiceEditor, type QuotationPrefill } from "@/components/manager/InvoiceEditor";
 import { api, buttonStyles, inputStyles, useToast, type ConfirmRequest } from "@/components/manager/ui";
 import { computeInvoiceTotals, money, shortDate } from "@/lib/invoice-math";
 import type { StudioDetails } from "@/lib/studio";
@@ -16,7 +16,8 @@ type Editing =
   | null
   | { mode: "new"; clientId: string | null }
   | { mode: "edit"; invoice: Invoice }
-  | { mode: "duplicate"; invoice: Invoice };
+  | { mode: "duplicate"; invoice: Invoice }
+  | { mode: "fromQuotation"; prefill: QuotationPrefill };
 
 /** Desktop columns: Invoice, Client, Project, Issued, Amount due, Actions. */
 const ROW_GRID =
@@ -34,6 +35,9 @@ type Props = {
   onAddClient: () => void;
   openForClientId: string | null;
   onConsumed: () => void;
+  /** A quotation to open a prefilled, unsaved invoice from ("Create invoice"). */
+  openFromQuotation: QuotationPrefill | null;
+  onQuotationConsumed: () => void;
 };
 
 export function InvoicesManager({
@@ -48,6 +52,8 @@ export function InvoicesManager({
   onAddClient,
   openForClientId,
   onConsumed,
+  openFromQuotation,
+  onQuotationConsumed,
 }: Props) {
   const toast = useToast();
   const [editing, setEditing] = useState<Editing>(null);
@@ -61,6 +67,14 @@ export function InvoicesManager({
       onConsumed();
     }
   }, [openForClientId, onConsumed]);
+
+  // "Create invoice" from a quotation opens a prefilled, unsaved invoice.
+  useEffect(() => {
+    if (openFromQuotation) {
+      setEditing({ mode: "fromQuotation", prefill: openFromQuotation });
+      onQuotationConsumed();
+    }
+  }, [openFromQuotation, onQuotationConsumed]);
 
   const nextCount = useMemo(
     () => invoices.reduce((max, inv) => Math.max(max, inv.count), INVOICES_BEFORE_SYSTEM) + 1,
@@ -107,9 +121,10 @@ export function InvoicesManager({
   if (editing) {
     return (
       <InvoiceEditor
-        invoice={editing.mode === "new" ? null : editing.invoice}
+        invoice={editing.mode === "edit" || editing.mode === "duplicate" ? editing.invoice : null}
         duplicate={editing.mode === "duplicate"}
         prefillClientId={editing.mode === "new" ? editing.clientId : null}
+        fromQuotation={editing.mode === "fromQuotation" ? editing.prefill : null}
         clients={clients}
         studio={studio}
         studioMissing={studioMissing}

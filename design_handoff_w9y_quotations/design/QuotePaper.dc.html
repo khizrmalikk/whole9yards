@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quotation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Neue Haas';font-weight:300;src:url(../../public/fonts/NeueHaasDisplayLight.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:400;src:url(../../public/fonts/NeueHaasDisplayRoman.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:500;src:url(../../public/fonts/NeueHaasDisplayMediu.ttf)}
+body{margin:0}
+.inv-lines{border-collapse:separate;border-spacing:0;overflow:clip}
+</style>
+</helmet>
+<div style="display: flex; flex-direction: column; box-sizing: border-box; width: 794px; height: 1123px; background: #ffffff; color: #1b1a17; font-family: 'Neue Haas', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased">
+
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 40px 56px 28px; background: #efeee9">
+<div>
+<img src="../../design_handoff_w9y_redesign/assets/mark-ink.svg" alt="The Whole 9 Yards" style="display: block; height: 36px; width: auto">
+<h1 style="margin: 30px 0 0; font-size: 46px; line-height: 1; letter-spacing: -0.035em; font-weight: 300">Quotation</h1>
+</div>
+<div style="text-align: right">
+<p style="margin: 0 0 8px; font-size: 16px; font-weight: 500">The Whole 9 Yards</p>
+<p style="margin: 0">Mrs Sana Malik</p>
+<p style="margin: 0">+971 50 156 2323</p>
+<p style="margin: 0">sana@thew9y.com</p>
+</div>
+</header>
+
+<section style="display: flex; gap: 40px; padding: 28px 56px 0">
+<div style="flex: 0 0 130px"><p style="margin: 0 0 4px; font-size: 12px; color: #6f6c65">Quotation no.</p><p style="margin: 0; font-size: 15px; font-weight: 500">{{ number }}</p></div>
+<div style="flex: 0 0 170px"><p style="margin: 0 0 4px; font-size: 12px; color: #6f6c65">Date</p><p style="margin: 0; font-size: 15px; font-weight: 500">{{ date }}</p></div>
+<div style="flex: 1 1 0"><p style="margin: 0 0 4px; font-size: 12px; color: #6f6c65">Prepared for</p><p style="margin: 0 0 4px; font-size: 15px; font-weight: 500">{{ clientName }}</p><p style="margin: 0; color: #6f6c65">{{ clientAddress }}</p></div>
+</section>
+
+<section style="flex: 1 1 auto; padding: 36px 56px 0">
+<table class="inv-lines" style="width: 100%; text-align: left">
+<thead>
+<tr>
+<th scope="col" style="width: 52%; padding: 0 12px 10px 0; border-bottom: 1px solid #1b1a17; font-size: 12px; font-weight: 500">Item description</th>
+<th scope="col" style="width: 10%; padding: 0 12px 10px 0; border-bottom: 1px solid #1b1a17; font-size: 12px; font-weight: 500; text-align: right">Qty</th>
+<th scope="col" style="width: 19%; padding: 0 12px 10px 0; border-bottom: 1px solid #1b1a17; font-size: 12px; font-weight: 500; text-align: right">Price</th>
+<th scope="col" style="width: 19%; padding: 0 0 10px; border-bottom: 1px solid #1b1a17; font-size: 12px; font-weight: 500; text-align: right">Total</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="1">
+<tr>
+<th scope="row" style="padding: 11px 12px 11px 0; border-bottom: 1px solid #dcdad2; vertical-align: top; font-weight: 400"><span style="display: block; font-weight: 500">{{ item.title }}</span><span style="display: block; white-space: pre-line; color: #6f6c65">{{ item.detail }}</span></th>
+<td style="padding: 11px 12px 11px 0; border-bottom: 1px solid #dcdad2; vertical-align: top; text-align: right; font-variant-numeric: tabular-nums">{{ item.qty }}</td>
+<td style="padding: 11px 12px 11px 0; border-bottom: 1px solid #dcdad2; vertical-align: top; text-align: right; font-variant-numeric: tabular-nums">{{ item.price }}</td>
+<td style="padding: 11px 0; border-bottom: 1px solid #dcdad2; vertical-align: top; text-align: right; font-variant-numeric: tabular-nums">{{ item.total }}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</section>
+
+<section style="display: flex; align-items: flex-end; gap: 48px; padding: 0 56px 32px">
+<div style="flex: 1 1 0">
+<h2 style="margin: 0 0 8px; font-size: 13px; font-weight: 500">Terms and conditions</h2>
+<ul style="margin: 0 0 20px; padding: 0 0 0 16px">
+<sc-for list="{{ terms }}" as="term" hint-placeholder-count="2">
+<li style="margin: 0 0 3px">{{ term }}</li>
+</sc-for>
+</ul>
+<p style="margin: 0 0 10px"><span style="display: block; font-weight: 500">Payable to</span>THE WHOLE NINE YARDS FOR DESIGN SERVICES</p>
+<p style="margin: 0"><span style="display: block; font-weight: 500">Bank details</span>THE WHOLE NINE YARDS FOR DESIGN SERVICES</p>
+<p style="margin: 0">IBAN: [STUDIO IBAN]</p>
+</div>
+<div style="flex: 0 0 300px">
+<div style="display: flex; justify-content: space-between; padding: 7px 0"><span style="color: #6f6c65">Subtotal</span><span style="font-variant-numeric: tabular-nums">{{ subtotal }}</span></div>
+<sc-if value="{{ showVat }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: space-between; padding: 7px 0"><span style="color: #6f6c65">VAT 5%</span><span style="font-variant-numeric: tabular-nums">{{ vat }}</span></div>
+</sc-if>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; padding: 12px 14px; background: #efeee9; font-weight: 500"><span>Grand total</span><span style="font-size: 17px; font-variant-numeric: tabular-nums">{{ total }}</span></div>
+<p style="margin: 84px 0 0; padding-top: 8px; border-top: 1px solid #1b1a17; font-size: 12px; color: #6f6c65">Authorised signatory</p>
+</div>
+</section>
+
+<footer style="display: flex; align-items: center; justify-content: space-between; padding: 18px 56px; background: #efeee9; font-size: 12px; color: #6f6c65">
+<span>+971 50 156 2323</span>
+<span>sana@thew9y.com</span>
+<span>thew9y.com</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"quote":{"editor":null},"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+money(value) {
+return 'AED ' + Number(value || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+longDate(iso) {
+if (!iso) return '';
+const date = new Date(iso + 'T00:00:00');
+if (isNaN(date)) return iso;
+return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+renderVals() {
+// With no quotation passed in, show the studio's own example.
+const quote = this.props.quote ?? {
+number: '096',
+date: '2026-10-26',
+client: { name: 'Stay by Latinem', address: 'Sobha Saphire, 13th floor, Al Khail Road, Business Bay, PO Box 125250, Dubai' },
+items: [{ description: '1 Bed Apartment premium finish\nWAVES Apt 907', qty: 1, price: 22000 }],
+vat: true,
+terms: 'All rates quoted are valid for 15 days\n50% advance and 50% on completion'
+};
+const client = quote.client || {};
+const amount = (item) => (Number(item.qty) || 0) * (Number(item.price) || 0);
+const subtotal = quote.items.reduce((sum, item) => sum + amount(item), 0);
+const vat = quote.vat ? subtotal * 0.05 : 0;
+return {
+number: quote.number || '\u2014',
+date: this.longDate(quote.date) || '\u2014',
+clientName: client.name || 'Choose a client',
+clientAddress: client.address || '',
+// The first line of a description is the item, any further lines are its detail.
+items: quote.items.map((item) => {
+const lines = String(item.description || '').split('\n');
+return {
+title: lines[0],
+detail: lines.slice(1).join('\n'),
+qty: item.qty === '' || item.qty == null ? '' : String(item.qty),
+price: this.money(item.price),
+total: this.money(amount(item))
+};
+}),
+terms: String(quote.terms || '').split('\n').map((line) => line.trim()).filter(Boolean),
+subtotal: this.money(subtotal),
+showVat: Boolean(quote.vat),
+vat: this.money(vat),
+total: this.money(subtotal + vat)
+};
+}
+}
+</script>
+</body>
+</html>
