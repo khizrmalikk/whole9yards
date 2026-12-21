@@ -15,6 +15,8 @@ import {
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { GalleryManager } from "@/components/manager/GalleryManager";
+import { ClientsManager } from "@/components/manager/ClientsManager";
+import { InvoicesManager } from "@/components/manager/InvoicesManager";
 import { ProjectEditor } from "@/components/manager/ProjectEditor";
 import {
   ConfirmDialog,
@@ -28,7 +30,12 @@ import {
 import { LogoMark } from "@/components/site/Logo";
 import { CATEGORIES, type Category, type Project } from "@/types/project";
 import type { GalleryImage } from "@/types/gallery";
+import type { Client } from "@/types/client";
+import type { Invoice } from "@/types/invoice";
+import type { StudioDetails } from "@/lib/studio";
 import { cn } from "@/lib/utils";
+
+type View = "projects" | "gallery" | "invoices" | "clients";
 
 type ManagerProps = {
   initialProjects: Project[];
@@ -37,6 +44,16 @@ type ManagerProps = {
   uploadsReady: boolean;
   initialGallery: GalleryImage[];
   galleryLoadError: string | null;
+  initialClients: Client[];
+  clientsLoadError: string | null;
+  initialInvoices: Invoice[];
+  invoicesLoadError: string | null;
+  /** Studio details for the invoice preview; private fields may be blank. */
+  studio: StudioDetails;
+  /** Which private studio env vars are still unset (blocks PDF download). */
+  studioMissing: string[];
+  /** Whether a Supabase service-role key is set for invoices/clients. */
+  hasInvoiceDatabase: boolean;
 };
 
 /** Desktop table columns: order handle, Project, Category, Status, Actions. */
@@ -59,11 +76,21 @@ function ManagerInner({
   uploadsReady,
   initialGallery,
   galleryLoadError,
+  initialClients,
+  clientsLoadError,
+  initialInvoices,
+  invoicesLoadError,
+  studio,
+  studioMissing,
+  hasInvoiceDatabase,
 }: ManagerProps) {
   const router = useRouter();
   const toast = useToast();
-  const [view, setView] = useState<"projects" | "gallery">("projects");
+  const [view, setView] = useState<View>("projects");
   const [projects, setProjects] = useState(initialProjects);
+  const [clients, setClients] = useState(initialClients);
+  const [invoices, setInvoices] = useState(initialInvoices);
+  const [pendingClientForInvoice, setPendingClientForInvoice] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"All" | Category>("All");
   const [status, setStatus] = useState<StatusFilter>("all");
@@ -203,10 +230,12 @@ function ManagerInner({
         <Segmented
           label="Section"
           value={view}
-          onChange={(value) => setView(value as "projects" | "gallery")}
+          onChange={(value) => setView(value as View)}
           options={[
             { value: "projects", label: "Projects" },
             { value: "gallery", label: "Gallery" },
+            { value: "invoices", label: "Invoices" },
+            { value: "clients", label: "Clients" },
           ]}
           className="mb-8 w-fit"
         />
@@ -218,6 +247,32 @@ function ManagerInner({
             hasDatabase={hasDatabase}
             uploadsReady={uploadsReady}
             requestConfirm={setConfirm}
+          />
+        ) : view === "invoices" ? (
+          <InvoicesManager
+            invoices={invoices}
+            setInvoices={setInvoices}
+            clients={clients}
+            studio={studio}
+            studioMissing={studioMissing}
+            hasDatabase={hasInvoiceDatabase}
+            loadError={invoicesLoadError}
+            requestConfirm={setConfirm}
+            onAddClient={() => setView("clients")}
+            openForClientId={pendingClientForInvoice}
+            onConsumed={() => setPendingClientForInvoice(null)}
+          />
+        ) : view === "clients" ? (
+          <ClientsManager
+            clients={clients}
+            setClients={setClients}
+            invoices={invoices}
+            loadError={clientsLoadError}
+            requestConfirm={setConfirm}
+            onNewInvoice={(clientId) => {
+              setPendingClientForInvoice(clientId);
+              setView("invoices");
+            }}
           />
         ) : (
           <>

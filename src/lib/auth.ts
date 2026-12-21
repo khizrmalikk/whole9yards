@@ -1,12 +1,15 @@
 import { createHash, createHmac, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
+import { verifyTotp } from "@/lib/totp";
 
 /**
- * Password login for the portfolio manager.
+ * Login for the portfolio manager.
  *
  * The password lives in PORTFOLIO_MANAGER_PASSWORD and is only ever checked
- * on the server. A successful login sets a signed, httpOnly cookie. Changing
- * the password signs everyone out, because it is also the signing key.
+ * on the server. When PORTFOLIO_MANAGER_TOTP_SECRET is also set, a second
+ * factor is required: a six-digit code from the owner's authenticator app.
+ * A successful login sets a signed, httpOnly cookie. Changing the password
+ * signs everyone out, because it is also the signing key.
  */
 
 const COOKIE = "w9y_studio";
@@ -35,6 +38,21 @@ export function checkPassword(input: string) {
   // Hash both sides so the comparison is constant-time whatever the lengths.
   const digest = (value: string) => createHash("sha256").update(value).digest("hex");
   return safeEqual(digest(input), digest(secret()));
+}
+
+function totpSecret() {
+  return (process.env.PORTFOLIO_MANAGER_TOTP_SECRET ?? "").trim();
+}
+
+/** Whether two-factor authentication is switched on (a TOTP secret is set). */
+export function isTotpConfigured() {
+  return totpSecret().length > 0;
+}
+
+/** Verify a six-digit authenticator code. Always false if 2FA is off. */
+export function checkTotp(code: string) {
+  if (!isTotpConfigured()) return false;
+  return verifyTotp(code, totpSecret());
 }
 
 export async function startSession() {
