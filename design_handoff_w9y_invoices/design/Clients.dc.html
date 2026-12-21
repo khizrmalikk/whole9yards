@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio manager clients</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Neue Haas';font-weight:300;src:url(../../public/fonts/NeueHaasDisplayLight.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:400;src:url(../../public/fonts/NeueHaasDisplayRoman.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:500;src:url(../../public/fonts/NeueHaasDisplayMediu.ttf)}
+body{margin:0;background:#f5f4f0}
+a{color:#1b1a17}a:hover{color:#4a3323}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.field:focus{border-color:rgba(27,26,23,.6);box-shadow:0 0 0 4px rgba(194,146,74,.2);outline:none}
+.field::placeholder{color:#8a877f}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #f5f4f0; color: #1b1a17; font-family: 'Neue Haas', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased">
+
+<header style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding: 10px clamp(20px, 4vw, 48px); border-bottom: 1px solid rgba(27, 26, 23, 0.1); background: #fafaf7">
+<div style="display: flex; align-items: center; gap: 16px"><img src="../../design_handoff_w9y_redesign/assets/mark-ink.svg" alt="The Whole 9 Yards" style="display: block; height: 24px; width: auto"><span style="font-size: 15px; color: #6f6c65">Portfolio manager</span></div>
+<nav aria-label="Account" style="display: flex; align-items: center; gap: 4px; font-size: 15px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: #6f6c65; text-decoration: none">View site</a>
+<a href="Login.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: #6f6c65; text-decoration: none">Sign out</a>
+</nav>
+</header>
+
+<main style="max-width: 1240px; margin: 0 auto; padding: 32px clamp(20px, 4vw, 32px) 96px">
+<nav aria-label="Manager sections" style="display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 999px; background: #ffffff; font-size: 15px">
+<a href="Manager.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none">Projects</a>
+<a href="Manager.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none">Gallery</a>
+<a href="Invoices.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none">Invoices</a>
+<a href="Clients.dc.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: #1b1a17; color: #fafaf7; text-decoration: none">Clients</a>
+</nav>
+
+<div style="margin-top: 40px">
+<h1 style="margin: 0; font-size: clamp(44px, 5vw, 60px); line-height: 1; letter-spacing: -0.035em; font-weight: 300">Clients</h1>
+<p style="margin: 12px 0 0; color: #6f6c65">{{ summary }}</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; margin-top: 40px">
+
+<div style="flex: 999 1 560px; min-width: 0; overflow-x: auto; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 24px; background: #ffffff">
+<table class="t" style="width: 100%; min-width: 640px; text-align: left">
+<thead>
+<tr>
+<th scope="col" style="width: 26%; padding: 14px 16px 14px 24px; border-bottom: 1px solid rgba(27, 26, 23, 0.1); font-size: 13.5px; font-weight: 400; color: #6f6c65">Client</th>
+<th scope="col" style="width: 12%; padding: 14px 16px; border-bottom: 1px solid rgba(27, 26, 23, 0.1); font-size: 13.5px; font-weight: 400; color: #6f6c65">Code</th>
+<th scope="col" style="width: 34%; padding: 14px 16px; border-bottom: 1px solid rgba(27, 26, 23, 0.1); font-size: 13.5px; font-weight: 400; color: #6f6c65">Address</th>
+<th scope="col" style="width: 28%; padding: 14px 16px; border-bottom: 1px solid rgba(27, 26, 23, 0.1); font-size: 13.5px; font-weight: 400; color: #6f6c65">TRN</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ clients }}" as="c" hint-placeholder-count="1">
+<tr>
+<th scope="row" style="padding: 18px 16px 18px 24px; border-bottom: 1px solid rgba(27, 26, 23, 0.08); font-weight: 400; vertical-align: top"><span style="display: block; font-size: 18px">{{ c.name }}</span><a href="InvoiceNew.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14.5px">New invoice</a></th>
+<td style="padding: 18px 16px; border-bottom: 1px solid rgba(27, 26, 23, 0.08); vertical-align: top">{{ c.code }}</td>
+<td style="padding: 18px 16px; border-bottom: 1px solid rgba(27, 26, 23, 0.08); vertical-align: top; font-size: 15px; color: #6f6c65">{{ c.address }}</td>
+<td style="padding: 18px 16px; border-bottom: 1px solid rgba(27, 26, 23, 0.08); vertical-align: top; font-variant-numeric: tabular-nums">{{ c.trn }}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+
+<form style="flex: 1 1 340px; max-width: 420px; display: flex; flex-direction: column; gap: 18px; padding: 28px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 24px; background: #ffffff">
+<div>
+<h2 style="margin: 0; font-size: 24px; font-weight: 300; letter-spacing: -0.02em">Add a client</h2>
+<p style="margin: 6px 0 0; font-size: 14.5px; color: #6f6c65">Save their details once. After that, choosing them fills in the invoice.</p>
+</div>
+<div><label for="c-name" style="display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 500">Client name</label><input class="field" id="c-name" type="text" value="{{ name }}" onChange="{{ setName }}" placeholder="Company or person" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid {{nameLine}}; border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit">
+<sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 6px 0 0; font-size: 14.5px; color: #8f2f1c">Add the client's name.</p></sc-if>
+</div>
+<div><label for="c-code" style="display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 500">Short code</label><input class="field" id="c-code" type="text" value="{{ code }}" onChange="{{ setCode }}" placeholder="STAY" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit"><p style="margin: 6px 0 0; font-size: 13px; color: #6f6c65">Goes in the middle of their invoice numbers: {{ sample }}</p></div>
+<div><label for="c-address" style="display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 500">Address</label><textarea class="field" id="c-address" rows="3" value="{{ address }}" onChange="{{ setAddress }}" style="box-sizing: border-box; display: block; width: 100%; padding: 12px 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit; resize: vertical"></textarea></div>
+<div><label for="c-trn" style="display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 500">Client's TRN</label><input class="field" id="c-trn" type="text" inputmode="numeric" value="{{ trn }}" onChange="{{ setTrn }}" placeholder="15 digits" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit"></div>
+<button type="button" onClick="{{ save }}" style="height: 48px; border: 0; border-radius: 999px; background: #1b1a17; color: #fafaf7; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Save client</button>
+</form>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+state = {
+// The one real client so far, taken from the Excel template.
+clients: [{ name: 'Stay by Latinem', code: 'STAY', address: 'Sobha Saphire, 13th floor, Al Khail Road, Business Bay, PO Box 125250, Dubai', trn: '[CLIENT TRN]' }],
+name: '', code: '', codeTouched: false, address: '', trn: '', showError: false
+};
+// "Emaar Properties" suggests EMAAR: the first word, letters only, up to five.
+suggest(name) {
+return (name.trim().split(/\s+/)[0] || '').replace(/[^a-z0-9]/gi, '').slice(0, 5).toUpperCase();
+}
+renderVals() {
+const s = this.state;
+const code = s.codeTouched ? s.code : this.suggest(s.name);
+const count = s.clients.length;
+return {
+clients: s.clients,
+summary: count + (count === 1 ? ' saved client' : ' saved clients'),
+name: s.name,
+code,
+address: s.address,
+trn: s.trn,
+showError: s.showError,
+nameLine: s.showError ? '#8f2f1c' : 'rgba(27, 26, 23, 0.18)',
+sample: 'TW9Y-' + (code || 'CODE') + '-118',
+setName: (e) => this.setState({ name: e.target.value, showError: false }),
+setCode: (e) => this.setState({ code: e.target.value.toUpperCase(), codeTouched: true }),
+setAddress: (e) => this.setState({ address: e.target.value }),
+setTrn: (e) => this.setState({ trn: e.target.value }),
+save: () => {
+if (!s.name.trim()) return this.setState({ showError: true });
+this.setState({
+clients: [...s.clients, { name: s.name.trim(), code: code || '\u2014', address: s.address.trim() || '\u2014', trn: s.trn.trim() || '\u2014' }],
+name: '', code: '', codeTouched: false, address: '', trn: '', showError: false
+});
+}
+};
+}
+}
+</script>
+</body>
+</html>

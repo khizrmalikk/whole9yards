@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tax invoice</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Neue Haas';font-weight:300;src:url(../../public/fonts/NeueHaasDisplayLight.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:400;src:url(../../public/fonts/NeueHaasDisplayRoman.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:500;src:url(../../public/fonts/NeueHaasDisplayMediu.ttf)}
+body{margin:0}
+.inv-lines{border-collapse:separate;border-spacing:0;overflow:clip}
+</style>
+</helmet>
+<div style="display: flex; flex-direction: column; box-sizing: border-box; width: 794px; height: 1123px; background: #ffffff; color: #1b1a17; font-family: 'Neue Haas', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased">
+
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 40px 56px 28px; background: #efeee9">
+<div>
+<img src="../../design_handoff_w9y_redesign/assets/mark-ink.svg" alt="The Whole 9 Yards" style="display: block; height: 36px; width: auto">
+<h1 style="margin: 30px 0 0; font-size: 46px; line-height: 1; letter-spacing: -0.035em; font-weight: 300">Tax Invoice</h1>
+</div>
+<div style="text-align: right">
+<p style="margin: 0 0 8px; font-size: 16px; font-weight: 500">The Whole 9 Yards</p>
+<p style="margin: 0">Mrs Sana Malik</p>
+<p style="margin: 0">+971 50 156 2323</p>
+<p style="margin: 0">sana@thew9y.com</p>
+</div>
+</header>
+
+<section style="display: flex; gap: 48px; padding: 28px 56px 0">
+<div style="flex: 1 1 0">
+<h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 500">Invoice details</h2>
+<dl style="display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 6px 12px; margin: 0">
+<dt style="color: #6f6c65">Invoice #</dt><dd style="margin: 0; font-weight: 500">{{ number }}</dd>
+<dt style="color: #6f6c65">Date of issue</dt><dd style="margin: 0">{{ issue }}</dd>
+<dt style="color: #6f6c65">Due date</dt><dd style="margin: 0">{{ due }}</dd>
+<dt style="color: #6f6c65">Subject</dt><dd style="margin: 0">{{ subject }}</dd>
+<dt style="color: #6f6c65">Project</dt><dd style="margin: 0">{{ project }}</dd>
+<dt style="color: #6f6c65">PO number</dt><dd style="margin: 0">{{ po }}</dd>
+<dt style="color: #6f6c65">TRN</dt><dd style="margin: 0">[STUDIO TRN]</dd>
+</dl>
+</div>
+<div style="flex: 1 1 0">
+<h2 style="margin: 0 0 12px; font-size: 13px; font-weight: 500">Bill to</h2>
+<p style="margin: 0 0 6px; font-size: 15px; font-weight: 500">{{ clientName }}</p>
+<dl style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 6px 12px; margin: 0">
+<dt style="color: #6f6c65">Address</dt><dd style="margin: 0">{{ clientAddress }}</dd>
+<dt style="color: #6f6c65">TRN</dt><dd style="margin: 0">{{ clientTrn }}</dd>
+</dl>
+</div>
+</section>
+
+<section style="flex: 1 1 auto; padding: 28px 56px 0">
+<table class="inv-lines" style="width: 100%; text-align: left">
+<thead>
+<tr>
+<th scope="col" style="width: 24%; padding: 0 12px 10px 0; border-bottom: 1px solid #1b1a17; font-size: 12px; font-weight: 500">Service</th>
+<th scope="col" style="width: 35%; padding: 0 12px 10px 0; border-bottom: 1px solid #1b1a17; font-size: 12px; font-weight: 500">Description</th>
+<th scope="col" style="width: 8%; padding: 0 12px 10px 0; border-bottom: 1px solid #1b1a17; font-size: 12px; font-weight: 500">Floor</th>
+<th scope="col" style="width: 15%; padding: 0 12px 10px 0; border-bottom: 1px solid #1b1a17; font-size: 12px; font-weight: 500">Percentage payment</th>
+<th scope="col" style="width: 18%; padding: 0 0 10px; border-bottom: 1px solid #1b1a17; font-size: 12px; font-weight: 500; text-align: right">Amount</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ lines }}" as="line" hint-placeholder-count="1">
+<tr>
+<th scope="row" style="padding: 9px 12px 9px 0; border-bottom: 1px solid #dcdad2; font-weight: 500; vertical-align: top">{{ line.service }}</th>
+<td style="padding: 9px 12px 9px 0; border-bottom: 1px solid #dcdad2; vertical-align: top">{{ line.description }}</td>
+<td style="padding: 9px 12px 9px 0; border-bottom: 1px solid #dcdad2; vertical-align: top">{{ line.floor }}</td>
+<td style="padding: 9px 12px 9px 0; border-bottom: 1px solid #dcdad2; vertical-align: top">{{ line.percent }}</td>
+<td style="padding: 9px 0; border-bottom: 1px solid #dcdad2; text-align: right; vertical-align: top; font-variant-numeric: tabular-nums">{{ line.amount }}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</section>
+
+<section style="display: flex; align-items: flex-end; gap: 48px; padding: 0 56px 32px">
+<div style="flex: 1 1 0">
+<h2 style="margin: 0 0 10px; font-size: 13px; font-weight: 500">Terms</h2>
+<p style="margin: 0 0 10px">{{ terms }}</p>
+<p style="margin: 0 0 10px"><span style="font-weight: 500">Payable to:</span> THE WHOLE NINE YARDS FOR DESIGN SERVICES</p>
+<p style="margin: 0"><span style="font-weight: 500">Bank details:</span> THE WHOLE NINE YARDS FOR DESIGN SERVICES</p>
+<p style="margin: 0 0 18px">IBAN: [STUDIO IBAN]</p>
+<p style="margin: 0 0 4px; font-weight: 500">Payment to be received</p>
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.02em">{{ words }}</p>
+</div>
+<div style="flex: 0 0 300px">
+<div style="display: flex; justify-content: space-between; padding: 7px 0"><span style="color: #6f6c65">Subtotal</span><span style="font-variant-numeric: tabular-nums">{{ subtotal }}</span></div>
+<sc-if value="{{ showVat }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: space-between; padding: 7px 0"><span style="color: #6f6c65">VAT 5%</span><span style="font-variant-numeric: tabular-nums">{{ vat }}</span></div>
+</sc-if>
+<div style="display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #1b1a17; font-weight: 500"><span>Total</span><span style="font-variant-numeric: tabular-nums">{{ total }}</span></div>
+<sc-if value="{{ showReceived }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; justify-content: space-between; padding: 7px 0"><span style="color: #6f6c65">{{ receivedLabel }}</span><span style="font-variant-numeric: tabular-nums">{{ received }}</span></div>
+</sc-if>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; padding: 12px 14px; background: #efeee9; font-weight: 500"><span>{{ dueLabel }}</span><span style="font-size: 17px; font-variant-numeric: tabular-nums">{{ dueAmount }}</span></div>
+<p style="margin: 44px 0 0; padding-top: 8px; border-top: 1px solid #1b1a17; font-size: 12px; color: #6f6c65">Authorised signatory</p>
+</div>
+</section>
+
+<footer style="display: flex; align-items: center; justify-content: space-between; padding: 18px 56px; background: #efeee9; font-size: 12px; color: #6f6c65">
+<span>thew9y.com</span>
+<span>Dubai, United Arab Emirates</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"invoice":{"editor":null},"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+money(value) {
+return 'AED ' + Number(value || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+longDate(iso) {
+if (!iso) return '';
+const date = new Date(iso + 'T00:00:00');
+if (isNaN(date)) return iso;
+return date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+// 12600 becomes "TWELVE THOUSAND SIX HUNDRED DIRHAMS ONLY"
+inWords(value) {
+const ones = ['', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN', 'ELEVEN', 'TWELVE', 'THIRTEEN', 'FOURTEEN', 'FIFTEEN', 'SIXTEEN', 'SEVENTEEN', 'EIGHTEEN', 'NINETEEN'];
+const tens = ['', '', 'TWENTY', 'THIRTY', 'FORTY', 'FIFTY', 'SIXTY', 'SEVENTY', 'EIGHTY', 'NINETY'];
+const upTo999 = (n) => {
+let out = '';
+if (n >= 100) { out += ones[Math.floor(n / 100)] + ' HUNDRED'; n %= 100; if (n) out += ' '; }
+if (n >= 20) { out += tens[Math.floor(n / 10)]; if (n % 10) out += ' ' + ones[n % 10]; }
+else if (n) out += ones[n];
+return out;
+};
+const whole = Math.floor(value);
+const fils = Math.round((value - whole) * 100);
+const parts = [];
+let rest = whole;
+[['MILLION', 1000000], ['THOUSAND', 1000], ['', 1]].forEach(([name, size]) => {
+const count = Math.floor(rest / size);
+rest %= size;
+if (count) parts.push(upTo999(count) + (name ? ' ' + name : ''));
+});
+let out = (parts.join(' ') || 'ZERO') + ' DIRHAMS';
+if (fils) out += ' AND ' + upTo999(fils) + ' FILS';
+return out + ' ONLY';
+}
+renderVals() {
+// With no invoice passed in, show the studio's own template example.
+const invoice = this.props.invoice ?? {
+number: 'TW9Y-STAY-117',
+issue: '2026-12-19',
+due: '2026-12-19',
+subject: 'Interior design works',
+project: 'Creek Vista Grande',
+po: '',
+client: { name: 'Stay by Latinem', address: 'Sobha Saphire, 13th floor, Al Khail Road, Business Bay, PO Box 125250, Dubai', trn: '[CLIENT TRN]' },
+lines: [{ service: 'Interior design works', description: 'Apartment 2910, Creek Vista Grande', floor: '29', percent: 100, amount: 24000 }],
+vat: true,
+stage: 'final',
+percent: 50,
+terms: 'Payment to be received within 14 days'
+};
+const client = invoice.client || {};
+const subtotal = invoice.lines.reduce((sum, line) => sum + (Number(line.amount) || 0), 0);
+const vat = invoice.vat ? subtotal * 0.05 : 0;
+const total = subtotal + vat;
+const percent = Math.min(Math.max(Number(invoice.percent) || 0, 0), 100);
+const advance = total * percent / 100;
+// advance: the advance is what is due now. final: the advance is already in, the rest is due.
+const isAdvance = invoice.stage === 'advance';
+const due = isAdvance ? advance : total - advance;
+const showReceived = !isAdvance && percent > 0;
+const dueLabel = isAdvance ? 'Advance due ' + percent + '%'
+: showReceived ? 'Balance due ' + (100 - percent) + '%'
+: 'Total due';
+return {
+number: invoice.number || '\u2014',
+issue: this.longDate(invoice.issue) || '\u2014',
+due: this.longDate(invoice.due) || '\u2014',
+subject: invoice.subject || '\u2014',
+project: invoice.project || '\u2014',
+po: invoice.po || '\u2014',
+clientName: client.name || 'Choose a client',
+clientAddress: client.address || '\u2014',
+clientTrn: client.trn || '\u2014',
+lines: invoice.lines.map((line) => ({
+service: line.service,
+description: line.description,
+floor: line.floor,
+percent: line.percent === '' || line.percent == null ? '' : line.percent + '%',
+amount: this.money(line.amount)
+})),
+terms: invoice.terms,
+subtotal: this.money(subtotal),
+showVat: Boolean(invoice.vat),
+vat: this.money(vat),
+total: this.money(total),
+showReceived,
+receivedLabel: 'Advance received ' + percent + '%',
+received: this.money(advance),
+dueLabel,
+dueAmount: this.money(due),
+words: this.inWords(due)
+};
+}
+}
+</script>
+</body>
+</html>

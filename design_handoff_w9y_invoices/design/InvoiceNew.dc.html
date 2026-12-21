@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio manager new invoice</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Neue Haas';font-weight:300;src:url(../../public/fonts/NeueHaasDisplayLight.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:400;src:url(../../public/fonts/NeueHaasDisplayRoman.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:500;src:url(../../public/fonts/NeueHaasDisplayMediu.ttf)}
+body{margin:0;background:#f5f4f0}
+a{color:#1b1a17}a:hover{color:#4a3323}
+.field:focus{border-color:rgba(27,26,23,.6);box-shadow:0 0 0 4px rgba(194,146,74,.2);outline:none}
+.field::placeholder{color:#8a877f}
+.ib{transition:background .2s,color .2s}.ib:hover{background:rgba(27,26,23,.06);color:#1b1a17}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #f5f4f0; color: #1b1a17; font-family: 'Neue Haas', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased">
+
+<header style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding: 10px clamp(20px, 4vw, 48px); border-bottom: 1px solid rgba(27, 26, 23, 0.1); background: #fafaf7">
+<div style="display: flex; align-items: center; gap: 16px"><img src="../../design_handoff_w9y_redesign/assets/mark-ink.svg" alt="The Whole 9 Yards" style="display: block; height: 24px; width: auto"><span style="font-size: 15px; color: #6f6c65">Portfolio manager</span></div>
+<nav aria-label="Account" style="display: flex; align-items: center; gap: 4px; font-size: 15px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: #6f6c65; text-decoration: none">View site</a>
+<a href="Login.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: #6f6c65; text-decoration: none">Sign out</a>
+</nav>
+</header>
+
+<main style="max-width: 1320px; margin: 0 auto; padding: 32px clamp(20px, 4vw, 32px) 96px">
+<nav aria-label="Manager sections" style="display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 999px; background: #ffffff; font-size: 15px">
+<a href="Manager.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none">Projects</a>
+<a href="Manager.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none">Gallery</a>
+<a href="Invoices.dc.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: #1b1a17; color: #fafaf7; text-decoration: none">Invoices</a>
+<a href="Clients.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none">Clients</a>
+</nav>
+
+<div style="margin-top: 36px">
+<a href="Invoices.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #6f6c65; text-decoration: none">All invoices</a>
+<h1 style="margin: 4px 0 0; font-size: clamp(40px, 4.4vw, 56px); line-height: 1; letter-spacing: -0.035em; font-weight: 300">New invoice</h1>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 40px; margin-top: 36px">
+
+<form style="flex: 1 1 480px; max-width: 640px; display: flex; flex-direction: column; gap: 20px">
+
+<section style="padding: 28px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 24px; background: #ffffff">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h2 style="margin: 0; font-size: 20px; font-weight: 400; letter-spacing: -0.01em">Client</h2><a href="Clients.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14.5px">Add a new client</a></div>
+<label for="inv-client" style="display: block; margin: 8px 0 6px; font-size: 14.5px; font-weight: 500">Bill to</label>
+<select class="field" id="inv-client" value="{{ clientId }}" onChange="{{ pickClient }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit">
+<option value="">Choose a saved client</option>
+<option value="stay">Stay by Latinem</option>
+</select>
+<sc-if value="{{ hasClient }}" hint-placeholder-val="{{ true }}">
+<dl style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 6px 12px; margin: 16px 0 0; padding: 16px; border-radius: 12px; background: #f5f4f0; font-size: 14.5px">
+<dt style="color: #6f6c65">Address</dt><dd style="margin: 0">{{ clientAddress }}</dd>
+<dt style="color: #6f6c65">Client's TRN</dt><dd style="margin: 0">{{ clientTrn }}</dd>
+</dl>
+</sc-if>
+</section>
+
+<section style="padding: 28px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 24px; background: #ffffff">
+<h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em">Details</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<div><label for="inv-number" style="display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 500">Invoice number</label><input class="field" id="inv-number" type="text" value="{{ number }}" onChange="{{ setNumber }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit"><p style="margin: 6px 0 0; font-size: 13px; color: #6f6c65">Carries on the count from the last invoice, 117</p></div>
+<div><label for="inv-project" style="display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 500">Project name</label><input class="field" id="inv-project" type="text" value="{{ project }}" onChange="{{ setProject }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit"></div>
+<div><label for="inv-issue" style="display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 500">Date of issue</label><input class="field" id="inv-issue" type="date" value="{{ issue }}" onChange="{{ setIssue }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit"></div>
+<div><label for="inv-due" style="display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 500">Due date</label><input class="field" id="inv-due" type="date" value="{{ due }}" onChange="{{ setDue }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit"></div>
+<div><label for="inv-subject" style="display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 500">Subject</label><input class="field" id="inv-subject" type="text" value="{{ subject }}" onChange="{{ setSubject }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit"></div>
+<div><label for="inv-po" style="display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 500">PO number</label><input class="field" id="inv-po" type="text" value="{{ po }}" onChange="{{ setPo }}" placeholder="If the client gave one" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit"></div>
+</div>
+<p style="margin: 20px 0 0; font-size: 14.5px; color: #6f6c65">Your TRN, [STUDIO TRN], is printed on every invoice.</p>
+</section>
+
+<section style="padding: 28px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 24px; background: #ffffff">
+<h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em">Work and amount</h2>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<sc-for list="{{ lines }}" as="line" hint-placeholder-count="1">
+<fieldset style="margin: 0; padding: 0 0 20px; border: 0; border-bottom: 1px solid rgba(27, 26, 23, 0.1)">
+<legend style="padding: 0; font-size: 13px; color: #6f6c65">{{ line.legend }}</legend>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px">
+<label style="font-size: 14.5px; font-weight: 500">Service<input class="field" type="text" value="{{ line.service }}" onChange="{{ line.setService }}" style="box-sizing: border-box; display: block; width: 100%; height: 48px; margin-top: 6px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit; font-weight: 400"></label>
+<label style="font-size: 14.5px; font-weight: 500">Description<input class="field" type="text" value="{{ line.description }}" onChange="{{ line.setDescription }}" style="box-sizing: border-box; display: block; width: 100%; height: 48px; margin-top: 6px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit; font-weight: 400"></label>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 12px; margin-top: 12px">
+<label style="flex: 0 0 84px; font-size: 14.5px; font-weight: 500">Floor<input class="field" type="text" value="{{ line.floor }}" onChange="{{ line.setFloor }}" style="box-sizing: border-box; display: block; width: 100%; height: 48px; margin-top: 6px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit; font-weight: 400"></label>
+<label style="flex: 0 0 110px; font-size: 14.5px; font-weight: 500">Payment %<input class="field" type="number" min="0" max="100" value="{{ line.percent }}" onChange="{{ line.setPercent }}" style="box-sizing: border-box; display: block; width: 100%; height: 48px; margin-top: 6px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit; font-weight: 400"></label>
+<label style="flex: 1 1 0; font-size: 14.5px; font-weight: 500">Amount, AED<input class="field" type="number" min="0" step="0.01" value="{{ line.amount }}" onChange="{{ line.setAmount }}" style="box-sizing: border-box; display: block; width: 100%; height: 48px; margin-top: 6px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit; font-weight: 400"></label>
+<button class="ib" type="button" aria-label="Remove this line" onClick="{{ line.remove }}" style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; border-radius: 12px; background: none; color: #6f6c65; cursor: pointer"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"></path></svg></button>
+</div>
+</fieldset>
+</sc-for>
+</div>
+<button type="button" onClick="{{ addLine }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; padding: 0 18px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 999px; background: #ffffff; color: #1b1a17; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add another line</button>
+</section>
+
+<section style="padding: 28px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 24px; background: #ffffff">
+<h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em">Payment</h2>
+<p id="stage-label" style="margin: 0 0 6px; font-size: 14.5px; font-weight: 500">This invoice is for the</p>
+<div role="radiogroup" aria-labelledby="stage-label" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ stages }}" as="s" hint-placeholder-count="2">
+<button type="button" role="radio" aria-checked="{{ s.on }}" onClick="{{ s.pick }}" style="min-height: 64px; padding: 10px 16px; border: 1px solid {{s.line}}; border-radius: 12px; background: {{s.bg}}; color: {{s.fg}}; font: inherit; text-align: left; cursor: pointer; transition: background 0.2s, color 0.2s"><span style="display: block; font-weight: 500">{{ s.label }}</span><span style="display: block; font-size: 13.5px; opacity: 0.75">{{ s.help }}</span></button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px; margin-top: 20px">
+<label style="flex: 0 0 150px; font-size: 14.5px; font-weight: 500">Advance, %<input class="field" type="number" min="0" max="100" value="{{ percent }}" onChange="{{ setPercent }}" style="box-sizing: border-box; display: block; width: 100%; height: 48px; margin-top: 6px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit; font-weight: 400"></label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer"><input type="checkbox" checked="{{ vat }}" onChange="{{ toggleVat }}" style="width: 18px; height: 18px; margin: 0; accent-color: #1b1a17">Add 5% VAT</label>
+</div>
+<label for="inv-terms" style="display: block; margin: 20px 0 6px; font-size: 14.5px; font-weight: 500">Terms</label>
+<input class="field" id="inv-terms" type="text" value="{{ terms }}" onChange="{{ setTerms }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit">
+<dl style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; margin: 24px 0 0; padding-top: 20px; border-top: 1px solid rgba(27, 26, 23, 0.1)">
+<dt style="color: #6f6c65">Subtotal</dt><dd style="margin: 0; text-align: right; font-variant-numeric: tabular-nums">{{ subtotalText }}</dd>
+<dt style="color: #6f6c65">VAT 5%</dt><dd style="margin: 0; text-align: right; font-variant-numeric: tabular-nums">{{ vatText }}</dd>
+<dt style="color: #6f6c65">Total</dt><dd style="margin: 0; text-align: right; font-variant-numeric: tabular-nums">{{ totalText }}</dd>
+<dt style="font-size: 18px; font-weight: 500">{{ dueLabel }}</dt><dd style="margin: 0; text-align: right; font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums">{{ dueText }}</dd>
+</dl>
+<p style="margin: 8px 0 0; font-size: 14.5px; color: #6f6c65">The amount in words is written on the invoice for you.</p>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<p style="margin: 0; font-size: 14.5px; color: #6f6c65">Saved invoices stay in your list, so you can download them again.</p>
+<div style="display: flex; gap: 10px">
+<a href="Invoices.dc.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 999px; background: #ffffff; font-size: 15px; font-weight: 500; text-decoration: none">Save draft</a>
+<a href="Invoices.dc.html" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 999px; background: #1b1a17; color: #fafaf7; font-size: 15px; font-weight: 500; text-decoration: none"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download PDF</a>
+</div>
+</div>
+</form>
+
+<aside aria-label="Invoice preview" style="flex: 1 1 520px; position: sticky; top: 24px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px"><h2 style="margin: 0; font-size: 14.5px; font-weight: 500">Preview</h2><span style="font-size: 13px; color: #6f6c65">A4, updates as you type</span></div>
+<div style="display: flex; justify-content: center; padding: 28px; border-radius: 24px; background: #e6e4dd">
+<div style="width: 540px; height: 764px; overflow: hidden; box-shadow: 0 24px 60px rgba(27, 26, 23, 0.18)">
+<div style="width: 794px; height: 1123px; transform: scale(0.68); transform-origin: top left">
+<dc-import name="InvoicePaper" invoice="{{ invoice }}" hint-size="794px,1123px"></dc-import>
+</div>
+</div>
+</div>
+</aside>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2260}}'>
+class Component extends DCLogic {
+// One running count across every client: 117 invoices so far, so the next is 118.
+nextCount = 118;
+// Saved clients. In the real manager these come from the Clients page.
+clients = {
+stay: { name: 'Stay by Latinem', code: 'STAY', address: 'Sobha Saphire, 13th floor, Al Khail Road, Business Bay, PO Box 125250, Dubai', trn: '[CLIENT TRN]' }
+};
+state = {
+clientId: 'stay',
+number: 'TW9Y-STAY-118',
+project: 'Creek Vista Grande',
+issue: '2026-12-21',
+due: '2027-01-04',
+subject: 'Interior design works',
+po: '',
+lines: [{ service: 'Interior design works', description: 'Apartment 2910, Creek Vista Grande', floor: '29', percent: 100, amount: 24000 }],
+stage: 'advance',
+percent: 50,
+vat: true,
+terms: 'Payment to be received within 14 days'
+};
+money(value) {
+return 'AED ' + Number(value || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+setLine(index, key, value) {
+this.setState({ lines: this.state.lines.map((line, i) => (i === index ? { ...line, [key]: value } : line)) });
+}
+renderVals() {
+const s = this.state;
+const client = this.clients[s.clientId] || null;
+const field = (key) => (event) => this.setState({ [key]: event.target.value });
+const subtotal = s.lines.reduce((sum, line) => sum + (Number(line.amount) || 0), 0);
+const vat = s.vat ? subtotal * 0.05 : 0;
+const total = subtotal + vat;
+const percent = Math.min(Math.max(Number(s.percent) || 0, 0), 100);
+const advance = total * percent / 100;
+const isAdvance = s.stage === 'advance';
+const stages = [
+{ key: 'advance', label: 'Advance', help: 'The first payment, before work starts' },
+{ key: 'final', label: 'Final', help: 'The balance, after the advance' }
+].map((item) => ({
+...item,
+on: s.stage === item.key,
+bg: s.stage === item.key ? '#1b1a17' : '#ffffff',
+fg: s.stage === item.key ? '#fafaf7' : '#1b1a17',
+line: s.stage === item.key ? '#1b1a17' : 'rgba(27, 26, 23, 0.18)',
+pick: () => this.setState({ stage: item.key })
+}));
+return {
+clientId: s.clientId,
+hasClient: Boolean(client),
+clientAddress: client ? client.address : '',
+clientTrn: client ? client.trn : '',
+pickClient: (event) => {
+const id = event.target.value;
+const picked = this.clients[id];
+// Choosing a client puts their code into the number. The count does not depend on the client.
+this.setState({ clientId: id, number: picked ? 'TW9Y-' + picked.code + '-' + this.nextCount : '' });
+},
+number: s.number, setNumber: field('number'),
+project: s.project, setProject: field('project'),
+issue: s.issue, setIssue: field('issue'),
+due: s.due, setDue: field('due'),
+subject: s.subject, setSubject: field('subject'),
+po: s.po, setPo: field('po'),
+terms: s.terms, setTerms: field('terms'),
+percent: s.percent, setPercent: field('percent'),
+vat: s.vat,
+toggleVat: () => this.setState({ vat: !s.vat }),
+lines: s.lines.map((line, i) => ({
+...line,
+legend: 'Line ' + (i + 1),
+setService: (e) => this.setLine(i, 'service', e.target.value),
+setDescription: (e) => this.setLine(i, 'description', e.target.value),
+setFloor: (e) => this.setLine(i, 'floor', e.target.value),
+setPercent: (e) => this.setLine(i, 'percent', e.target.value),
+setAmount: (e) => this.setLine(i, 'amount', e.target.value),
+remove: () => this.setState({ lines: s.lines.length > 1 ? s.lines.filter((_, n) => n !== i) : s.lines })
+})),
+addLine: () => this.setState({ lines: [...s.lines, { service: '', description: '', floor: '', percent: 100, amount: '' }] }),
+stages,
+subtotalText: this.money(subtotal),
+vatText: this.money(vat),
+totalText: this.money(total),
+dueLabel: isAdvance ? 'Advance due now' : 'Balance due now',
+dueText: this.money(isAdvance ? advance : total - advance),
+invoice: {
+number: s.number, issue: s.issue, due: s.due, subject: s.subject, project: s.project, po: s.po,
+client, lines: s.lines, vat: s.vat, stage: s.stage, percent, terms: s.terms
+}
+};
+}
+}
+</script>
+</body>
+</html>

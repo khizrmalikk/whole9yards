@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["@supabase/supabase-js"],
+  serverExternalPackages: ["@supabase/supabase-js", "@react-pdf/renderer"],
 
   images: {
     formats: ["image/avif", "image/webp"],

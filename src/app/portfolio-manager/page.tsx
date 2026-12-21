@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import { Login } from "@/components/manager/Login";
 import { Manager } from "@/components/manager/Manager";
-import { isAuthConfigured, isAuthenticated } from "@/lib/auth";
+import { isAuthConfigured, isAuthenticated, isTotpConfigured } from "@/lib/auth";
 import { listGalleryImages } from "@/lib/gallery";
 import { hasDatabase, listAllProjects } from "@/lib/projects";
+import { listClients } from "@/lib/clients";
+import { hasDatabase as hasInvoiceDatabase, listInvoices } from "@/lib/invoices";
+import { getStudioDetails, missingStudioDetails } from "@/lib/studio";
 import type { GalleryImage } from "@/types/gallery";
 import type { Project } from "@/types/project";
+import type { Client } from "@/types/client";
+import type { Invoice } from "@/types/invoice";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +21,7 @@ export const metadata: Metadata = {
 
 export default async function PortfolioManagerPage() {
   if (!(await isAuthenticated())) {
-    return <Login configured={isAuthConfigured()} />;
+    return <Login configured={isAuthConfigured()} twoFactor={isTotpConfigured()} />;
   }
 
   let projects: Project[] = [];
@@ -35,6 +40,22 @@ export default async function PortfolioManagerPage() {
     galleryLoadError = (error as Error).message;
   }
 
+  let clients: Client[] = [];
+  let clientsLoadError: string | null = null;
+  try {
+    clients = await listClients();
+  } catch (error) {
+    clientsLoadError = (error as Error).message;
+  }
+
+  let invoices: Invoice[] = [];
+  let invoicesLoadError: string | null = null;
+  try {
+    invoices = await listInvoices();
+  } catch (error) {
+    invoicesLoadError = (error as Error).message;
+  }
+
   return (
     <Manager
       initialProjects={projects}
@@ -43,6 +64,13 @@ export default async function PortfolioManagerPage() {
       uploadsReady={Boolean(process.env.BLOB_READ_WRITE_TOKEN)}
       initialGallery={gallery}
       galleryLoadError={galleryLoadError}
+      initialClients={clients}
+      clientsLoadError={clientsLoadError}
+      initialInvoices={invoices}
+      invoicesLoadError={invoicesLoadError}
+      studio={getStudioDetails()}
+      studioMissing={missingStudioDetails()}
+      hasInvoiceDatabase={hasInvoiceDatabase}
     />
   );
 }

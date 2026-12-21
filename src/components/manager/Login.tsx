@@ -10,21 +10,27 @@ import { LogoMark, Wordmark } from "@/components/site/Logo";
 import { api, buttonStyles, inputStyles } from "@/components/manager/ui";
 import { cn } from "@/lib/utils";
 
-export function Login({ configured }: { configured: boolean }) {
+export function Login({ configured, twoFactor }: { configured: boolean; twoFactor: boolean }) {
   const router = useRouter();
   const [password, setPassword] = useState("");
+  const [code, setCode] = useState("");
   const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const shake = useAnimationControls();
 
+  const codeReady = !twoFactor || code.length === 6;
+
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!password || busy) return;
+    if (!password || !codeReady || busy) return;
     setBusy(true);
     setError("");
     try {
-      await api("/api/auth/login", { method: "POST", body: JSON.stringify({ password }) });
+      await api("/api/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ password, code }),
+      });
       router.refresh();
     } catch (caught) {
       setError((caught as Error).message);
@@ -108,9 +114,31 @@ export function Login({ configured }: { configured: boolean }) {
             </p>
           )}
 
+          {twoFactor && (
+            <>
+              <label htmlFor="code" className="mt-6 mb-1.5 block text-[0.9rem] font-medium">
+                Authenticator code
+              </label>
+              <input
+                id="code"
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                value={code}
+                onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))}
+                placeholder="6-digit code"
+                className={cn(inputStyles, "tracking-[0.3em]")}
+              />
+              <p className="mt-1.5 text-[0.8rem] text-smoke">
+                From your authenticator app (Google Authenticator, 1Password, …).
+              </p>
+            </>
+          )}
+
           <button
             type="submit"
-            disabled={busy || !password}
+            disabled={busy || !password || !codeReady}
             className={cn(buttonStyles("primary"), "mt-5 h-12 w-full")}
           >
             {busy ? "Signing in…" : "Sign in"}
