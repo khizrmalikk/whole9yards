@@ -1,19 +1,16 @@
-import path from "path";
-import {
-  Document,
-  Font,
-  G,
-  Page,
-  Path,
-  StyleSheet,
-  Svg,
-  Text,
-  View,
-  renderToBuffer,
-} from "@react-pdf/renderer";
-import { LOGO_MARK_PATHS } from "@/components/site/Logo";
+import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import { computeInvoiceTotals, inWords, longDate, money } from "@/lib/invoice-math";
 import { invoiceToPaperData, type InvoicePaperData } from "@/lib/invoice-paper";
+import {
+  DASH,
+  INK,
+  LIMEWASH,
+  Monogram,
+  registerFonts,
+  SMOKE,
+  STONE,
+  pt,
+} from "@/components/manager/pdf-shared";
 import type { StudioDetails } from "@/lib/studio";
 import type { Invoice } from "@/types/invoice";
 
@@ -23,35 +20,6 @@ import type { Invoice } from "@/types/invoice";
  * invoice-math module, recalculated on the server. The text is real (not an
  * image of the page), so the PDF is selectable and searchable.
  */
-
-const INK = "#1b1a17";
-const SMOKE = "#6f6c65";
-const LIMEWASH = "#efeee9";
-const STONE = "#dcdad2";
-const DASH = "—";
-
-let fontsRegistered = false;
-function registerFonts() {
-  if (fontsRegistered) return;
-  const dir = path.join(process.cwd(), "public", "fonts");
-  Font.register({
-    family: "Neue Haas",
-    fonts: [
-      { src: path.join(dir, "NeueHaasDisplayLight.ttf"), fontWeight: 300 },
-      { src: path.join(dir, "NeueHaasDisplayRoman.ttf"), fontWeight: 400 },
-      { src: path.join(dir, "NeueHaasDisplayMediu.ttf"), fontWeight: 500 },
-    ],
-  });
-  // The long amount-in-words line must not be broken mid-word by the layout.
-  Font.registerHyphenationCallback((word) => [word]);
-  fontsRegistered = true;
-}
-
-// The design sheet is measured in CSS pixels at 96 dpi (794 x 1123 px = A4).
-// PDF units are points at 72 dpi, so every dimension is scaled by 72/96 = 0.75
-// to land the same layout on a real A4 page.
-const S = 0.75;
-const pt = (px: number) => px * S;
 
 const styles = StyleSheet.create({
   page: {
@@ -123,20 +91,6 @@ const styles = StyleSheet.create({
     color: SMOKE,
   },
 });
-
-function Monogram() {
-  return (
-    <Svg width={pt(92)} height={pt(36)} viewBox="0 0 2600 1013.54">
-      <G transform="translate(48 874.84) scale(1 -1)">
-        <G transform="translate(44.13 -71.5) scale(1.2)">
-          <Path d={LOGO_MARK_PATHS.w} fill={INK} fillOpacity={0.45} />
-          <Path d={LOGO_MARK_PATHS.y} fill={INK} fillOpacity={0.45} />
-          <Path d={LOGO_MARK_PATHS.nine} fill={INK} />
-        </G>
-      </G>
-    </Svg>
-  );
-}
 
 function Detail({ label, value, labelWidth }: { label: string; value: string; labelWidth: number }) {
   return (

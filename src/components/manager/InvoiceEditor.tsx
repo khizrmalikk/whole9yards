@@ -57,6 +57,20 @@ function codeFromNumber(number: string): string {
   return parts.length >= 3 ? parts[1] : "";
 }
 
+/**
+ * Everything the invoice editor needs to open prefilled from a quotation.
+ * Built in QuotationsManager; carried through Manager to here.
+ */
+export type QuotationPrefill = {
+  quotationId: string;
+  quotationNumber: string;
+  clientId: string | null;
+  clientName: string;
+  clientAddress: string;
+  vat: boolean;
+  lines: InvoiceLine[];
+};
+
 type Props = {
   /** The invoice being edited, or null for a brand-new one. */
   invoice: Invoice | null;
@@ -64,6 +78,8 @@ type Props = {
   duplicate?: boolean;
   /** For a new invoice started from the Clients tab. */
   prefillClientId?: string | null;
+  /** For a new invoice started from a quotation ("Create invoice"). */
+  fromQuotation?: QuotationPrefill | null;
   clients: Client[];
   studio: StudioDetails;
   studioMissing: string[];
@@ -77,6 +93,7 @@ export function InvoiceEditor({
   invoice,
   duplicate = false,
   prefillClientId = null,
+  fromQuotation = null,
   clients,
   studio,
   studioMissing,
@@ -99,6 +116,8 @@ export function InvoiceEditor({
         clientName: source.clientName,
         clientAddress: source.clientAddress,
         clientTrn: source.clientTrn,
+        quotationId: source.quotationId,
+        fromQuotationNumber: null as string | null,
         project: source.project,
         subject: source.subject,
         poNumber: source.poNumber,
@@ -123,6 +142,8 @@ export function InvoiceEditor({
         clientName: source.clientName,
         clientAddress: source.clientAddress,
         clientTrn: source.clientTrn,
+        quotationId: null as string | null,
+        fromQuotationNumber: null as string | null,
         project: source.project,
         subject: source.subject,
         poNumber: source.poNumber,
@@ -136,6 +157,32 @@ export function InvoiceEditor({
       };
     }
 
+    // Started from a quotation: client from the record if it still exists, else
+    // the name and address frozen on the quotation with the TRN blank.
+    if (fromQuotation) {
+      const client = clients.find((c) => c.id === fromQuotation.clientId) ?? null;
+      return {
+        count: nextCount,
+        number: client ? `TW9Y-${client.code}-${nextCount}` : "",
+        clientId: client?.id ?? "",
+        clientName: client?.name ?? fromQuotation.clientName,
+        clientAddress: client?.address ?? fromQuotation.clientAddress,
+        clientTrn: client?.trn ?? "",
+        quotationId: fromQuotation.quotationId as string | null,
+        fromQuotationNumber: fromQuotation.quotationNumber as string | null,
+        project: "",
+        subject: "",
+        poNumber: "",
+        issueDate: issue,
+        dueDate: defaultDueDate(issue),
+        lines: fromQuotation.lines.length ? fromQuotation.lines.map(toEditLine) : [blankLine],
+        stage: "advance" as InvoiceStage,
+        advancePercent: "50",
+        vat: fromQuotation.vat,
+        terms: DEFAULT_TERMS,
+      };
+    }
+
     const prefill = clients.find((c) => c.id === prefillClientId) ?? null;
     return {
       count: nextCount,
@@ -144,6 +191,8 @@ export function InvoiceEditor({
       clientName: prefill?.name ?? "",
       clientAddress: prefill?.address ?? "",
       clientTrn: prefill?.trn ?? "",
+      quotationId: null as string | null,
+      fromQuotationNumber: null as string | null,
       project: "",
       subject: "",
       poNumber: "",
@@ -158,6 +207,8 @@ export function InvoiceEditor({
   });
 
   const [count] = useState(initial.count);
+  const [quotationId] = useState(initial.quotationId);
+  const [fromQuotationNumber] = useState(initial.fromQuotationNumber);
   const [number, setNumber] = useState(initial.number);
   const [clientId, setClientId] = useState(initial.clientId);
   const [clientName, setClientName] = useState(initial.clientName);
@@ -233,6 +284,7 @@ export function InvoiceEditor({
     clientName: clientName.trim(),
     clientAddress: clientAddress.trim(),
     clientTrn: clientTrn.trim(),
+    quotationId,
     project: project.trim(),
     subject: subject.trim(),
     poNumber: poNumber.trim(),
@@ -306,6 +358,9 @@ export function InvoiceEditor({
       <h1 className="mt-1 text-4xl font-light tracking-[-0.035em] sm:text-5xl">
         {isEditing ? invoice!.number : "New invoice"}
       </h1>
+      {fromQuotationNumber && (
+        <p className="mt-1 text-[0.9rem] text-smoke">From quotation {fromQuotationNumber}</p>
+      )}
 
       <div className="mt-9 flex flex-wrap items-start gap-x-10 gap-y-8">
         {/* Form */}

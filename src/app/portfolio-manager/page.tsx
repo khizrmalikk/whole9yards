@@ -6,11 +6,17 @@ import { listGalleryImages } from "@/lib/gallery";
 import { hasDatabase, listAllProjects } from "@/lib/projects";
 import { listClients } from "@/lib/clients";
 import { hasDatabase as hasInvoiceDatabase, listInvoices } from "@/lib/invoices";
-import { getStudioDetails, missingStudioDetails } from "@/lib/studio";
+import { listQuotations } from "@/lib/quotations";
+import {
+  getStudioDetails,
+  missingQuotationStudioDetails,
+  missingStudioDetails,
+} from "@/lib/studio";
 import type { GalleryImage } from "@/types/gallery";
 import type { Project } from "@/types/project";
 import type { Client } from "@/types/client";
 import type { Invoice } from "@/types/invoice";
+import type { Quotation } from "@/types/quotation";
 
 export const dynamic = "force-dynamic";
 
@@ -56,6 +62,14 @@ export default async function PortfolioManagerPage() {
     invoicesLoadError = (error as Error).message;
   }
 
+  let quotations: Quotation[] = [];
+  let quotationsLoadError: string | null = null;
+  try {
+    quotations = await listQuotations();
+  } catch (error) {
+    quotationsLoadError = (error as Error).message;
+  }
+
   return (
     <Manager
       initialProjects={projects}
@@ -68,8 +82,11 @@ export default async function PortfolioManagerPage() {
       clientsLoadError={clientsLoadError}
       initialInvoices={invoices}
       invoicesLoadError={invoicesLoadError}
+      initialQuotations={quotations}
+      quotationsLoadError={quotationsLoadError}
       studio={getStudioDetails()}
       studioMissing={missingStudioDetails()}
+      quotationStudioMissing={missingQuotationStudioDetails()}
       hasInvoiceDatabase={hasInvoiceDatabase}
     />
   );

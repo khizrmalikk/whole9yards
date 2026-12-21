@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio manager new quotation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Neue Haas';font-weight:300;src:url(../../public/fonts/NeueHaasDisplayLight.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:400;src:url(../../public/fonts/NeueHaasDisplayRoman.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:500;src:url(../../public/fonts/NeueHaasDisplayMediu.ttf)}
+body{margin:0;background:#f5f4f0}
+a{color:#1b1a17}a:hover{color:#4a3323}
+.field:focus{border-color:rgba(27,26,23,.6);box-shadow:0 0 0 4px rgba(194,146,74,.2);outline:none}
+.field::placeholder{color:#8a877f}
+.ib{transition:background .2s,color .2s}.ib:hover{background:rgba(27,26,23,.06);color:#1b1a17}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #f5f4f0; color: #1b1a17; font-family: 'Neue Haas', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased">
+
+<header style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding: 10px clamp(20px, 4vw, 48px); border-bottom: 1px solid rgba(27, 26, 23, 0.1); background: #fafaf7">
+<div style="display: flex; align-items: center; gap: 16px"><img src="../../design_handoff_w9y_redesign/assets/mark-ink.svg" alt="The Whole 9 Yards" style="display: block; height: 24px; width: auto"><span style="font-size: 15px; color: #6f6c65">Portfolio manager</span></div>
+<nav aria-label="Account" style="display: flex; align-items: center; gap: 4px; font-size: 15px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: #6f6c65; text-decoration: none">View site</a>
+<a href="Login.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: #6f6c65; text-decoration: none">Sign out</a>
+</nav>
+</header>
+
+<main style="max-width: 1320px; margin: 0 auto; padding: 32px clamp(20px, 4vw, 32px) 96px">
+<nav aria-label="Manager sections" style="display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 999px; background: #ffffff; font-size: 15px">
+<a href="Manager.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none">Projects</a>
+<a href="Manager.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none">Gallery</a>
+<a href="Quotations.dc.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: #1b1a17; color: #fafaf7; text-decoration: none">Quotations</a>
+<a href="Invoices.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none">Invoices</a>
+<a href="Clients.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none">Clients</a>
+</nav>
+
+<div style="margin-top: 36px">
+<a href="Quotations.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #6f6c65; text-decoration: none">All quotations</a>
+<h1 style="margin: 4px 0 0; font-size: clamp(40px, 4.4vw, 56px); line-height: 1; letter-spacing: -0.035em; font-weight: 300">New quotation</h1>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 40px; margin-top: 36px">
+
+<form style="flex: 1 1 480px; max-width: 640px; display: flex; flex-direction: column; gap: 20px">
+
+<section style="padding: 28px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 24px; background: #ffffff">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h2 style="margin: 0; font-size: 20px; font-weight: 400; letter-spacing: -0.01em">Client</h2><a href="Clients.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14.5px">Add a new client</a></div>
+<label for="quo-client" style="display: block; margin: 8px 0 6px; font-size: 14.5px; font-weight: 500">Prepared for</label>
+<select class="field" id="quo-client" value="{{ clientId }}" onChange="{{ pickClient }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit">
+<option value="">Choose a saved client</option>
+<option value="stay">Stay by Latinem</option>
+</select>
+<sc-if value="{{ hasClient }}" hint-placeholder-val="{{ true }}">
+<dl style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 6px 12px; margin: 16px 0 0; padding: 16px; border-radius: 12px; background: #f5f4f0; font-size: 14.5px">
+<dt style="color: #6f6c65">Address</dt><dd style="margin: 0">{{ clientAddress }}</dd>
+</dl>
+</sc-if>
+</section>
+
+<section style="padding: 28px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 24px; background: #ffffff">
+<h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em">Details</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<div><label for="quo-number" style="display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 500">Quotation number</label><input class="field" id="quo-number" type="text" value="{{ number }}" onChange="{{ setNumber }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit"><p style="margin: 6px 0 0; font-size: 13px; color: #6f6c65">Carries on from the last quotation, 102</p></div>
+<div><label for="quo-date" style="display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 500">Date</label><input class="field" id="quo-date" type="date" value="{{ date }}" onChange="{{ setDate }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit"></div>
+</div>
+</section>
+
+<section style="padding: 28px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 24px; background: #ffffff">
+<h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em">Items</h2>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="1">
+<fieldset style="margin: 0; padding: 0 0 20px; border: 0; border-bottom: 1px solid rgba(27, 26, 23, 0.1)">
+<legend style="padding: 0; font-size: 13px; color: #6f6c65">{{ item.legend }}</legend>
+<label style="display: block; margin-top: 8px; font-size: 14.5px; font-weight: 500">Item description<textarea class="field" rows="2" value="{{ item.description }}" onChange="{{ item.setDescription }}" placeholder="What it is, then where it is on a second line" style="box-sizing: border-box; display: block; width: 100%; padding: 12px 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit; font-weight: 400; line-height: 1.45; resize: vertical; margin-top: 6px"></textarea></label>
+<div style="display: flex; align-items: flex-end; gap: 12px; margin-top: 12px">
+<label style="flex: 0 0 96px; font-size: 14.5px; font-weight: 500">Quantity<input class="field" type="number" min="0" step="1" value="{{ item.qty }}" onChange="{{ item.setQty }}" style="box-sizing: border-box; display: block; width: 100%; height: 48px; margin-top: 6px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit; font-weight: 400"></label>
+<label style="flex: 1 1 0; font-size: 14.5px; font-weight: 500">Price, AED<input class="field" type="number" min="0" step="0.01" value="{{ item.price }}" onChange="{{ item.setPrice }}" style="box-sizing: border-box; display: block; width: 100%; height: 48px; margin-top: 6px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit; font-weight: 400"></label>
+<div style="flex: 1 1 0; min-width: 0"><span style="display: block; font-size: 14.5px; font-weight: 500">Total</span><span style="display: flex; align-items: center; height: 48px; margin-top: 6px; font-variant-numeric: tabular-nums">{{ item.totalText }}</span></div>
+<button class="ib" type="button" aria-label="Remove this item" onClick="{{ item.remove }}" style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; border-radius: 12px; background: none; color: #6f6c65; cursor: pointer"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"></path></svg></button>
+</div>
+</fieldset>
+</sc-for>
+</div>
+<button type="button" onClick="{{ addItem }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; padding: 0 18px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 999px; background: #ffffff; color: #1b1a17; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add another item</button>
+</section>
+
+<section style="padding: 28px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 24px; background: #ffffff">
+<h2 style="margin: 0 0 8px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em">Total and terms</h2>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer"><input type="checkbox" checked="{{ vat }}" onChange="{{ toggleVat }}" style="width: 18px; height: 18px; margin: 0; accent-color: #1b1a17">Add 5% VAT</label>
+<label for="quo-terms" style="display: block; margin: 12px 0 6px; font-size: 14.5px; font-weight: 500">Terms and conditions</label>
+<textarea class="field" id="quo-terms" rows="4" value="{{ terms }}" onChange="{{ setTerms }}" style="box-sizing: border-box; display: block; width: 100%; padding: 12px 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit; font-weight: 400; line-height: 1.45; resize: vertical"></textarea>
+<p style="margin: 6px 0 0; font-size: 13px; color: #6f6c65">One term per line. Each line prints as its own point.</p>
+<dl style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; margin: 24px 0 0; padding-top: 20px; border-top: 1px solid rgba(27, 26, 23, 0.1)">
+<dt style="color: #6f6c65">Subtotal</dt><dd style="margin: 0; text-align: right; font-variant-numeric: tabular-nums">{{ subtotalText }}</dd>
+<dt style="color: #6f6c65">VAT 5%</dt><dd style="margin: 0; text-align: right; font-variant-numeric: tabular-nums">{{ vatText }}</dd>
+<dt style="font-size: 18px; font-weight: 500">Grand total</dt><dd style="margin: 0; text-align: right; font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums">{{ totalText }}</dd>
+</dl>
+<p style="margin: 8px 0 0; font-size: 14.5px; color: #6f6c65">Payable to and your bank details are printed on every quotation.</p>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<p style="margin: 0; font-size: 14.5px; color: #6f6c65">Saved quotations stay in your list, so you can download them again.</p>
+<div style="display: flex; gap: 10px">
+<a href="Quotations.dc.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 999px; background: #ffffff; font-size: 15px; font-weight: 500; text-decoration: none">Save draft</a>
+<a href="Quotations.dc.html" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 999px; background: #1b1a17; color: #fafaf7; font-size: 15px; font-weight: 500; text-decoration: none"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download PDF</a>
+</div>
+</div>
+</form>
+
+<aside aria-label="Quotation preview" style="flex: 1 1 520px; position: sticky; top: 24px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px"><h2 style="margin: 0; font-size: 14.5px; font-weight: 500">Preview</h2><span style="font-size: 13px; color: #6f6c65">A4, updates as you type</span></div>
+<div style="display: flex; justify-content: center; padding: 28px; border-radius: 24px; background: #e6e4dd">
+<div style="width: 540px; height: 764px; overflow: hidden; box-shadow: 0 24px 60px rgba(27, 26, 23, 0.18)">
+<div style="width: 794px; height: 1123px; transform: scale(0.68); transform-origin: top left">
+<dc-import name="QuotePaper" quote="{{ quote }}" hint-size="794px,1123px"></dc-import>
+</div>
+</div>
+</div>
+</aside>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1980}}'>
+class Component extends DCLogic {
+// Saved clients. In the real manager these come from the Clients page.
+clients = {
+stay: { name: 'Stay by Latinem', address: 'Sobha Saphire, 13th floor, Al Khail Road, Business Bay, PO Box 125250, Dubai' }
+};
+state = {
+clientId: 'stay',
+// Quotations have their own running count, separate from invoices. 102 was the last one.
+number: '103',
+date: '2026-12-21',
+items: [{ description: '1 Bed Apartment premium finish\nWAVES Apt 907', qty: 1, price: 22000 }],
+vat: true,
+terms: 'All rates quoted are valid for 15 days\n50% advance and 50% on completion'
+};
+money(value) {
+return 'AED ' + Number(value || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+setItem(index, key, value) {
+this.setState({ items: this.state.items.map((item, i) => (i === index ? { ...item, [key]: value } : item)) });
+}
+renderVals() {
+const s = this.state;
+const client = this.clients[s.clientId] || null;
+const field = (key) => (event) => this.setState({ [key]: event.target.value });
+const amount = (item) => (Number(item.qty) || 0) * (Number(item.price) || 0);
+const subtotal = s.items.reduce((sum, item) => sum + amount(item), 0);
+const vat = s.vat ? subtotal * 0.05 : 0;
+return {
+clientId: s.clientId,
+hasClient: Boolean(client),
+clientAddress: client ? client.address : '',
+pickClient: (event) => this.setState({ clientId: event.target.value }),
+number: s.number, setNumber: field('number'),
+date: s.date, setDate: field('date'),
+terms: s.terms, setTerms: field('terms'),
+vat: s.vat,
+toggleVat: () => this.setState({ vat: !s.vat }),
+items: s.items.map((item, i) => ({
+...item,
+legend: 'Item ' + (i + 1),
+totalText: this.money(amount(item)),
+setDescription: (e) => this.setItem(i, 'description', e.target.value),
+setQty: (e) => this.setItem(i, 'qty', e.target.value),
+setPrice: (e) => this.setItem(i, 'price', e.target.value),
+remove: () => this.setState({ items: s.items.length > 1 ? s.items.filter((_, n) => n !== i) : s.items })
+})),
+addItem: () => this.setState({ items: [...s.items, { description: '', qty: 1, price: '' }] }),
+subtotalText: this.money(subtotal),
+vatText: this.money(vat),
+totalText: this.money(subtotal + vat),
+quote: { number: s.number, date: s.date, client, items: s.items, vat: s.vat, terms: s.terms }
+};
+}
+}
+</script>
+</body>
+</html>

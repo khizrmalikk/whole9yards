@@ -6,6 +6,12 @@ import {
   type InvoiceStage,
   type InvoiceStatus,
 } from "@/types/invoice";
+import {
+  DEFAULT_QUOTATION_TERMS,
+  type QuotationInput,
+  type QuotationItem,
+  type QuotationStatus,
+} from "@/types/quotation";
 
 /* -------------------------------------------------------------------------- */
 /* Small coercers                                                             */
@@ -108,6 +114,10 @@ export function parseInvoiceInput(
 
   const clientId =
     typeof data.clientId === "string" && data.clientId.trim() ? data.clientId.trim() : null;
+  const quotationId =
+    typeof data.quotationId === "string" && data.quotationId.trim()
+      ? data.quotationId.trim()
+      : null;
 
   const lines = parseLines(data.lines);
 
@@ -128,6 +138,7 @@ export function parseInvoiceInput(
       clientName: text(data.clientName, 255),
       clientAddress: text(data.clientAddress, 1000),
       clientTrn: text(data.clientTrn, 50),
+      quotationId,
       project: text(data.project, 255),
       subject: text(data.subject, 255),
       poNumber: text(data.poNumber, 100),
@@ -137,6 +148,70 @@ export function parseInvoiceInput(
       vat: data.vat === undefined ? true : Boolean(data.vat),
       stage,
       advancePercent: boundedNumber(data.advancePercent, 0, 100, 50),
+      terms,
+    },
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/* Quotations                                                                 */
+/* -------------------------------------------------------------------------- */
+
+function parseItems(value: unknown): QuotationItem[] {
+  const raw = Array.isArray(value) ? value : [];
+  const items = raw.slice(0, 50).map((entry): QuotationItem => {
+    const item = (entry ?? {}) as Record<string, unknown>;
+    return {
+      // Keep internal line breaks (the first line is the title, the rest detail).
+      description: text(item.description, 1000),
+      qty: Math.round(boundedNumber(item.qty, 0, 1_000_000, 0)),
+      price: boundedNumber(item.price, 0, 1_000_000_000, 0),
+    };
+  });
+  // There is always at least one item.
+  return items.length > 0 ? items : [{ description: "", qty: 1, price: 0 }];
+}
+
+export function parseQuotationInput(
+  body: unknown,
+): { ok: true; input: QuotationInput } | { ok: false; error: string } {
+  if (!body || typeof body !== "object") {
+    return { ok: false, error: "Nothing was sent." };
+  }
+  const data = body as Record<string, unknown>;
+
+  const number = text(data.number, 100);
+  if (!number) return { ok: false, error: "Add a quotation number." };
+
+  const count = Math.round(boundedNumber(data.count, 1, 100_000_000, 0));
+  if (count < 1) return { ok: false, error: "The quotation count must be a whole number." };
+
+  const status: QuotationStatus = data.status === "issued" ? "issued" : "draft";
+
+  const clientId =
+    typeof data.clientId === "string" && data.clientId.trim() ? data.clientId.trim() : null;
+
+  const items = parseItems(data.items);
+
+  // An issued quotation needs at least one priced item.
+  if (status === "issued" && items.every((item) => item.qty * item.price <= 0)) {
+    return { ok: false, error: "Add at least one item with a price before issuing." };
+  }
+
+  const terms = text(data.terms, 2000) || DEFAULT_QUOTATION_TERMS;
+
+  return {
+    ok: true,
+    input: {
+      count,
+      number,
+      status,
+      clientId,
+      clientName: text(data.clientName, 255),
+      clientAddress: text(data.clientAddress, 1000),
+      quoteDate: isoDate(data.quoteDate),
+      items,
+      vat: data.vat === undefined ? true : Boolean(data.vat),
       terms,
     },
   };
