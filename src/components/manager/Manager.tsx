@@ -18,7 +18,9 @@ import { GalleryManager } from "@/components/manager/GalleryManager";
 import { ClientsManager } from "@/components/manager/ClientsManager";
 import { InvoicesManager } from "@/components/manager/InvoicesManager";
 import { QuotationsManager } from "@/components/manager/QuotationsManager";
+import { CertificatesManager } from "@/components/manager/CertificatesManager";
 import type { QuotationPrefill } from "@/components/manager/InvoiceEditor";
+import type { CertificatePrefill } from "@/components/manager/CertificateEditor";
 import { ProjectEditor } from "@/components/manager/ProjectEditor";
 import {
   ConfirmDialog,
@@ -35,10 +37,11 @@ import type { GalleryImage } from "@/types/gallery";
 import type { Client } from "@/types/client";
 import type { Invoice } from "@/types/invoice";
 import type { Quotation } from "@/types/quotation";
+import type { Certificate } from "@/types/certificate";
 import type { StudioDetails } from "@/lib/studio";
 import { cn } from "@/lib/utils";
 
-type View = "projects" | "gallery" | "quotations" | "invoices" | "clients";
+type View = "projects" | "gallery" | "quotations" | "invoices" | "certificates" | "clients";
 
 type ManagerProps = {
   initialProjects: Project[];
@@ -53,6 +56,8 @@ type ManagerProps = {
   invoicesLoadError: string | null;
   initialQuotations: Quotation[];
   quotationsLoadError: string | null;
+  initialCertificates: Certificate[];
+  certificatesLoadError: string | null;
   /** Studio details for the invoice/quotation preview; private fields may be blank. */
   studio: StudioDetails;
   /** Which private studio env vars block an invoice PDF (TRN, IBAN, account name). */
@@ -89,6 +94,8 @@ function ManagerInner({
   invoicesLoadError,
   initialQuotations,
   quotationsLoadError,
+  initialCertificates,
+  certificatesLoadError,
   studio,
   studioMissing,
   quotationStudioMissing,
@@ -101,9 +108,12 @@ function ManagerInner({
   const [clients, setClients] = useState(initialClients);
   const [invoices, setInvoices] = useState(initialInvoices);
   const [quotations, setQuotations] = useState(initialQuotations);
+  const [certificates, setCertificates] = useState(initialCertificates);
   const [pendingClientForInvoice, setPendingClientForInvoice] = useState<string | null>(null);
   const [pendingQuotationForInvoice, setPendingQuotationForInvoice] =
     useState<QuotationPrefill | null>(null);
+  const [pendingInvoiceForCertificate, setPendingInvoiceForCertificate] =
+    useState<CertificatePrefill | null>(null);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"All" | Category>("All");
   const [status, setStatus] = useState<StatusFilter>("all");
@@ -249,6 +259,7 @@ function ManagerInner({
             { value: "gallery", label: "Gallery" },
             { value: "quotations", label: "Quotations" },
             { value: "invoices", label: "Invoices" },
+            { value: "certificates", label: "Certificates" },
             { value: "clients", label: "Clients" },
           ]}
           className="mb-8 w-fit"
@@ -294,6 +305,24 @@ function ManagerInner({
             onConsumed={() => setPendingClientForInvoice(null)}
             openFromQuotation={pendingQuotationForInvoice}
             onQuotationConsumed={() => setPendingQuotationForInvoice(null)}
+            onCreateCertificate={(prefill) => {
+              setPendingInvoiceForCertificate(prefill);
+              setView("certificates");
+            }}
+          />
+        ) : view === "certificates" ? (
+          <CertificatesManager
+            certificates={certificates}
+            setCertificates={setCertificates}
+            clients={clients}
+            studio={studio}
+            uploadsReady={uploadsReady}
+            hasDatabase={hasInvoiceDatabase}
+            loadError={certificatesLoadError}
+            requestConfirm={setConfirm}
+            onAddClient={() => setView("clients")}
+            openFromInvoice={pendingInvoiceForCertificate}
+            onInvoiceConsumed={() => setPendingInvoiceForCertificate(null)}
           />
         ) : view === "clients" ? (
           <ClientsManager

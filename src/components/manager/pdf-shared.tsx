@@ -37,10 +37,11 @@ export function registerFonts() {
   fontsRegistered = true;
 }
 
-/** The W9Y monogram, drawn at 36px tall (scaled to points). */
-export function Monogram() {
+/** The W9Y monogram, drawn at `height` px tall (default 36, scaled to points). */
+export function Monogram({ height = 36 }: { height?: number } = {}) {
+  const width = (height * 2600) / 1013.54; // keep the viewBox aspect ratio
   return (
-    <Svg width={pt(92)} height={pt(36)} viewBox="0 0 2600 1013.54">
+    <Svg width={pt(width)} height={pt(height)} viewBox="0 0 2600 1013.54">
       <G transform="translate(48 874.84) scale(1 -1)">
         <G transform="translate(44.13 -71.5) scale(1.2)">
           <Path d={LOGO_MARK_PATHS.w} fill={INK} fillOpacity={0.45} />

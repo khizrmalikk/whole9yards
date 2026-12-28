@@ -7,6 +7,7 @@ import { hasDatabase, listAllProjects } from "@/lib/projects";
 import { listClients } from "@/lib/clients";
 import { hasDatabase as hasInvoiceDatabase, listInvoices } from "@/lib/invoices";
 import { listQuotations } from "@/lib/quotations";
+import { listCertificates } from "@/lib/certificates";
 import {
   getStudioDetails,
   missingQuotationStudioDetails,
@@ -17,6 +18,7 @@ import type { Project } from "@/types/project";
 import type { Client } from "@/types/client";
 import type { Invoice } from "@/types/invoice";
 import type { Quotation } from "@/types/quotation";
+import type { Certificate } from "@/types/certificate";
 
 export const dynamic = "force-dynamic";
 
@@ -70,6 +72,14 @@ export default async function PortfolioManagerPage() {
     quotationsLoadError = (error as Error).message;
   }
 
+  let certificates: Certificate[] = [];
+  let certificatesLoadError: string | null = null;
+  try {
+    certificates = await listCertificates();
+  } catch (error) {
+    certificatesLoadError = (error as Error).message;
+  }
+
   return (
     <Manager
       initialProjects={projects}
@@ -84,6 +94,8 @@ export default async function PortfolioManagerPage() {
       invoicesLoadError={invoicesLoadError}
       initialQuotations={quotations}
       quotationsLoadError={quotationsLoadError}
+      initialCertificates={certificates}
+      certificatesLoadError={certificatesLoadError}
       studio={getStudioDetails()}
       studioMissing={missingStudioDetails()}
       quotationStudioMissing={missingQuotationStudioDetails()}

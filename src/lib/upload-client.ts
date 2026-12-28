@@ -6,18 +6,21 @@ import imageCompression from "browser-image-compression";
 /**
  * Shrinks an image in the browser, then uploads it straight to Vercel Blob.
  * `onProgress` receives 0–100 across both steps. `folder` groups the blob by
- * area (e.g. "projects" or "gallery").
+ * area (e.g. "projects" or "gallery"). `maxWidthOrHeight` caps the longest
+ * side: the default suits full-bleed site photos; certificate photos only ever
+ * print small, so they pass a smaller cap to keep the PDF light.
  */
 export async function uploadImage(
   file: File,
   onProgress?: (percent: number) => void,
   folder = "projects",
+  maxWidthOrHeight = 2560,
 ) {
   let prepared: File = file;
   try {
     prepared = await imageCompression(file, {
       // Large enough for full-bleed images on big screens.
-      maxWidthOrHeight: 2560,
+      maxWidthOrHeight,
       maxSizeMB: 2,
       initialQuality: 0.86,
       fileType: "image/jpeg",
