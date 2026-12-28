@@ -6,6 +6,9 @@ import type { Category } from "@/types/project";
  */
 export const site = {
   name: "The Whole 9 Yards",
+  /** The registered trading name, as it appears on the company stamp and the
+   * certificate of completion sign-off. Printed in this exact casing. */
+  legalName: "The Whole Nine Yards for Design Services",
   shortName: "W9Y",
   url: "https://www.thew9y.com",
   description:

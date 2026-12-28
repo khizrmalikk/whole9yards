@@ -1,8 +1,9 @@
 "use client";
 
-import { Copy, Download, FileText, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { ArrowRight, Copy, Download, FileText, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { InvoiceEditor, type QuotationPrefill } from "@/components/manager/InvoiceEditor";
+import type { CertificatePrefill } from "@/components/manager/CertificateEditor";
 import { api, buttonStyles, inputStyles, useToast, type ConfirmRequest } from "@/components/manager/ui";
 import { computeInvoiceTotals, money, shortDate } from "@/lib/invoice-math";
 import type { StudioDetails } from "@/lib/studio";
@@ -21,7 +22,7 @@ type Editing =
 
 /** Desktop columns: Invoice, Client, Project, Issued, Amount due, Actions. */
 const ROW_GRID =
-  "sm:grid sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_7rem_8rem_8.5rem] sm:items-center sm:gap-x-4";
+  "sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_6.5rem_7.5rem_16.5rem] sm:items-center sm:gap-x-3";
 
 type Props = {
   invoices: Invoice[];
@@ -38,6 +39,8 @@ type Props = {
   /** A quotation to open a prefilled, unsaved invoice from ("Create invoice"). */
   openFromQuotation: QuotationPrefill | null;
   onQuotationConsumed: () => void;
+  /** Start a certificate of completion from an issued invoice. */
+  onCreateCertificate: (prefill: CertificatePrefill) => void;
 };
 
 export function InvoicesManager({
@@ -54,6 +57,7 @@ export function InvoicesManager({
   onConsumed,
   openFromQuotation,
   onQuotationConsumed,
+  onCreateCertificate,
 }: Props) {
   const toast = useToast();
   const [editing, setEditing] = useState<Editing>(null);
@@ -143,6 +147,7 @@ export function InvoicesManager({
           <h1 className="text-5xl font-light tracking-[-0.035em] sm:text-6xl">Invoices</h1>
           <p className="mt-3 text-smoke">
             Pick a saved client, fill in the work and the amount, and download the invoice as a PDF.
+            When the work is finished, create its certificate of completion.
           </p>
         </div>
         <button
@@ -274,6 +279,16 @@ export function InvoicesManager({
               onOpen={() => setEditing({ mode: "edit", invoice })}
               onDuplicate={() => setEditing({ mode: "duplicate", invoice })}
               onDelete={() => remove(invoice)}
+              onCreateCertificate={() =>
+                onCreateCertificate({
+                  invoiceId: invoice.id,
+                  invoiceNumber: invoice.number,
+                  clientId: invoice.clientId,
+                  clientName: invoice.clientName,
+                  project: invoice.project,
+                  poRef: invoice.poNumber,
+                })
+              }
               onBlockedDownload={() =>
                 toast("The studio's TRN, IBAN and account name must be set first.", "error")
               }
@@ -293,6 +308,7 @@ function InvoiceRow({
   onOpen,
   onDuplicate,
   onDelete,
+  onCreateCertificate,
   onBlockedDownload,
 }: {
   invoice: Invoice;
@@ -300,6 +316,7 @@ function InvoiceRow({
   onOpen: () => void;
   onDuplicate: () => void;
   onDelete: () => void;
+  onCreateCertificate: () => void;
   onBlockedDownload: () => void;
 }) {
   const due = money(computeInvoiceTotals(invoice).due);
@@ -381,6 +398,16 @@ function InvoiceRow({
             className="flex h-11 w-11 items-center justify-center rounded-lg text-smoke hover:bg-ink/5 hover:text-[#8f2f1c]"
           >
             <Trash2 size={17} strokeWidth={1.5} />
+          </button>
+        )}
+        {invoice.status === "issued" && (
+          <button
+            type="button"
+            onClick={onCreateCertificate}
+            title="Create a certificate of completion from this invoice"
+            className="ml-2 inline-flex min-h-9 items-center gap-1.5 rounded-full border border-ink/18 px-3.5 text-[0.9rem] font-medium whitespace-nowrap hover:border-ink/45"
+          >
+            Create certificate <ArrowRight size={15} strokeWidth={1.6} />
           </button>
         )}
       </div>

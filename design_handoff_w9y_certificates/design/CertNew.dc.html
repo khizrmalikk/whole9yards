@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio manager new certificate</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Neue Haas';font-weight:300;src:url(../../public/fonts/NeueHaasDisplayLight.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:400;src:url(../../public/fonts/NeueHaasDisplayRoman.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:500;src:url(../../public/fonts/NeueHaasDisplayMediu.ttf)}
+body{margin:0;background:#f5f4f0}
+a{color:#1b1a17}a:hover{color:#4a3323}
+.field:focus{border-color:rgba(27,26,23,.6);box-shadow:0 0 0 4px rgba(194,146,74,.2);outline:none}
+.field::placeholder{color:#8a877f}
+.ib{transition:background .2s,color .2s}.ib:hover{background:rgba(27,26,23,.06);color:#1b1a17}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #f5f4f0; color: #1b1a17; font-family: 'Neue Haas', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased">
+
+<header style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding: 10px clamp(20px, 4vw, 48px); border-bottom: 1px solid rgba(27, 26, 23, 0.1); background: #fafaf7">
+<div style="display: flex; align-items: center; gap: 16px"><img src="../../design_handoff_w9y_redesign/assets/mark-ink.svg" alt="The Whole 9 Yards" style="display: block; height: 24px; width: auto"><span style="font-size: 15px; color: #6f6c65">Portfolio manager</span></div>
+<nav aria-label="Account" style="display: flex; align-items: center; gap: 4px; font-size: 15px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: #6f6c65; text-decoration: none">View site</a>
+<a href="Login.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; color: #6f6c65; text-decoration: none">Sign out</a>
+</nav>
+</header>
+
+<main style="max-width: 1320px; margin: 0 auto; padding: 32px clamp(20px, 4vw, 32px) 96px">
+<nav aria-label="Manager sections" style="display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 999px; background: #ffffff; font-size: 15px">
+<a href="Manager.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none">Projects</a>
+<a href="Manager.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none">Gallery</a>
+<a href="Quotations.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none">Quotations</a>
+<a href="Invoices.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none">Invoices</a>
+<a href="Certificates.dc.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: #1b1a17; color: #fafaf7; text-decoration: none">Certificates</a>
+<a href="Clients.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; text-decoration: none">Clients</a>
+</nav>
+
+<div style="margin-top: 36px">
+<a href="Certificates.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #6f6c65; text-decoration: none">All certificates</a>
+<h1 style="margin: 4px 0 0; font-size: clamp(40px, 4.4vw, 56px); line-height: 1; letter-spacing: -0.035em; font-weight: 300">New certificate</h1>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 40px; margin-top: 36px">
+
+<form style="flex: 1 1 480px; max-width: 640px; display: flex; flex-direction: column; gap: 20px">
+
+<section style="padding: 28px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 24px; background: #ffffff">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><h2 style="margin: 0; font-size: 20px; font-weight: 400; letter-spacing: -0.01em">Client</h2><a href="Clients.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14.5px">Add a new client</a></div>
+<label for="cer-client" style="display: block; margin: 8px 0 6px; font-size: 14.5px; font-weight: 500">Customer name</label>
+<select class="field" id="cer-client" value="{{ clientId }}" onChange="{{ pickClient }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit">
+<option value="">Choose a saved client</option>
+<option value="stay">Stay by Latinem</option>
+</select>
+</section>
+
+<section style="padding: 28px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 24px; background: #ffffff">
+<h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em">Project</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<div><label for="cer-project" style="display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 500">Project name</label><input class="field" id="cer-project" type="text" value="{{ project }}" onChange="{{ setProject }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit"></div>
+<div><label for="cer-po" style="display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 500">PO ref. no.</label><input class="field" id="cer-po" type="text" value="{{ po }}" onChange="{{ setPo }}" placeholder="If the client gave one" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit"></div>
+<div style="grid-column: 1 / -1"><label for="cer-scope" style="display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 500">Scope of work</label><input class="field" id="cer-scope" type="text" value="{{ scope }}" onChange="{{ setScope }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit"><p style="margin: 6px 0 0; font-size: 13px; color: #6f6c65">Filled in from the project name. Change it if the work was something else.</p></div>
+<div><label for="cer-date" style="display: block; margin-bottom: 6px; font-size: 14.5px; font-weight: 500">Date of completion</label><input class="field" id="cer-date" type="date" value="{{ date }}" onChange="{{ setDate }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit"></div>
+</div>
+</section>
+
+<section style="padding: 28px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 24px; background: #ffffff">
+<h2 style="margin: 0 0 4px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em">Rooms and inventory</h2>
+<p style="margin: 0 0 20px; font-size: 14.5px; color: #6f6c65">{{ inventorySummary }}</p>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<sc-for list="{{ rooms }}" as="room" hint-placeholder-count="2">
+<fieldset style="margin: 0; padding: 0 0 24px; border: 0; border-bottom: 1px solid rgba(27, 26, 23, 0.1)">
+<legend style="padding: 0; font-size: 13px; color: #6f6c65">{{ room.legend }}</legend>
+<div style="display: flex; align-items: flex-end; gap: 12px; margin-top: 8px">
+<label style="flex: 1 1 0; font-size: 14.5px; font-weight: 500">Room name<input class="field" type="text" value="{{ room.name }}" onChange="{{ room.setName }}" placeholder="Master Bedroom" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 12px; background: #ffffff; color: #1b1a17; font: inherit; display: block; margin-top: 6px; font-weight: 400"></label>
+<button class="ib" type="button" onClick="{{ room.remove }}" style="flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: none; color: #6f6c65; font: inherit; font-size: 14.5px; cursor: pointer"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"></path></svg>Remove room</button>
+</div>
+<div style="display: grid; grid-template-columns: 24px minmax(0, 1fr) 116px 44px; gap: 8px; align-items: center; margin-top: 16px">
+<span></span><span style="font-size: 13px; color: #6f6c65">Item description</span><span style="font-size: 13px; color: #6f6c65">Quantity</span><span></span>
+<sc-for list="{{ room.items }}" as="item" hint-placeholder-count="4">
+<span style="font-size: 14px; color: #6f6c65; font-variant-numeric: tabular-nums">{{ item.no }}</span>
+<input class="field" type="text" aria-label="{{ item.descLabel }}" value="{{ item.description }}" onChange="{{ item.setDescription }}" style="box-sizing: border-box; width: 100%; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 10px; background: #ffffff; color: #1b1a17; font: inherit; font-size: 15px">
+<input class="field" type="text" aria-label="{{ item.qtyLabel }}" value="{{ item.qty }}" onChange="{{ item.setQty }}" placeholder="1 or Lump sum" style="box-sizing: border-box; width: 100%; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 10px; background: #ffffff; color: #1b1a17; font: inherit; font-size: 15px">
+<button class="ib" type="button" aria-label="{{ item.removeLabel }}" onClick="{{ item.remove }}" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: #6f6c65; cursor: pointer"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"></path></svg></button>
+</sc-for>
+</div>
+<button type="button" onClick="{{ room.addItem }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 999px; background: #ffffff; color: #1b1a17; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; margin-top: 12px; margin-left: 32px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add an item</button>
+</fieldset>
+</sc-for>
+</div>
+<button type="button" onClick="{{ addRoom }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 999px; background: #ffffff; color: #1b1a17; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; margin-top: 20px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add a room</button>
+</section>
+
+<section style="padding: 28px; border: 1px solid rgba(27, 26, 23, 0.1); border-radius: 24px; background: #ffffff">
+<h2 style="margin: 0 0 4px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em">Photos</h2>
+<p style="margin: 0 0 16px; font-size: 14.5px; color: #6f6c65">{{ photoSummary }}</p>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 28px 20px; border: 1px dashed rgba(27, 26, 23, 0.28); border-radius: 16px; text-align: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7 10l5-5 5 5M5 20h14"></path></svg>
+<span style="font-weight: 500">Drop photos here, or choose files</span>
+<span style="font-size: 13.5px; color: #6f6c65">JPG, PNG or WebP. Large files are resized automatically.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 16px">
+<sc-for list="{{ photos }}" as="ph" hint-placeholder-count="6">
+<div role="img" aria-label="{{ ph.label }}" style="position: relative; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: #efeee9 url({{ph.src}}) center / cover no-repeat">
+<span style="position: absolute; left: 8px; top: 8px; display: flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); font-size: 12px; font-weight: 500">{{ ph.no }}</span>
+<button type="button" aria-label="{{ ph.removeLabel }}" onClick="{{ ph.remove }}" style="position: absolute; right: 4px; top: 4px; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: #1b1a17; cursor: pointer"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+</div>
+</sc-for>
+</div>
+<p style="margin: 12px 0 0; font-size: 13px; color: #6f6c65">Drag a photo to change its place. Six fit on each page.</p>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<p style="margin: 0; font-size: 14.5px; color: #6f6c65">Saved certificates stay in your list, so you can download them again.</p>
+<div style="display: flex; gap: 10px">
+<a href="Certificates.dc.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border: 1px solid rgba(27, 26, 23, 0.18); border-radius: 999px; background: #ffffff; font-size: 15px; font-weight: 500; text-decoration: none">Save draft</a>
+<a href="Certificates.dc.html" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 999px; background: #1b1a17; color: #fafaf7; font-size: 15px; font-weight: 500; text-decoration: none"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download PDF</a>
+</div>
+</div>
+</form>
+
+<aside aria-label="Certificate preview" style="flex: 1 1 520px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px"><h2 style="margin: 0; font-size: 14.5px; font-weight: 500">Preview</h2><span style="font-size: 13px; color: #6f6c65">{{ previewNote }}</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 28px 28px; border-radius: 24px; background: #e6e4dd">
+<div>
+<p style="margin: 0 0 8px; font-size: 13px; color: #6f6c65">Details and inventory</p>
+<div style="width: 540px; height: 764px; overflow: hidden; box-shadow: 0 24px 60px rgba(27, 26, 23, 0.18)">
+<div style="width: 794px; height: 1123px; transform: scale(0.68); transform-origin: top left">
+<dc-import name="CertPaper" cert="{{ cert }}" hint-size="794px,1123px"></dc-import>
+</div>
+</div>
+</div>
+<sc-if value="{{ hasPhotos }}" hint-placeholder-val="{{ true }}">
+<div>
+<p style="margin: 0 0 8px; font-size: 13px; color: #6f6c65">Photos</p>
+<div style="width: 540px; height: 764px; overflow: hidden; box-shadow: 0 24px 60px rgba(27, 26, 23, 0.18)">
+<div style="width: 794px; height: 1123px; transform: scale(0.68); transform-origin: top left">
+<dc-import name="CertPhotos" cert="{{ cert }}" hint-size="794px,1123px"></dc-import>
+</div>
+</div>
+</div>
+</sc-if>
+<div>
+<p style="margin: 0 0 8px; font-size: 13px; color: #6f6c65">Sign-off</p>
+<div style="width: 540px; height: 764px; overflow: hidden; box-shadow: 0 24px 60px rgba(27, 26, 23, 0.18)">
+<div style="width: 794px; height: 1123px; transform: scale(0.68); transform-origin: top left">
+<dc-import name="CertSign" cert="{{ cert }}" hint-size="794px,1123px"></dc-import>
+</div>
+</div>
+</div>
+</div>
+</aside>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3960}}'>
+class Component extends DCLogic {
+// Saved clients. In the real manager these come from the Clients page.
+clients = { stay: { name: 'Stay by Latinem' } };
+// Starts from the studio's real example so the screen shows a full certificate.
+state = { clientId: 'stay', scopeTouched: false, ...{
+ "project": "Apt 913 C CREST",
+ "po": "SPO-113S035-25-0032",
+ "scope": "Interior Design for Apt 913 C CREST",
+ "date": "2025-11-10",
+ "rooms": [
+  {
+   "name": "Master Bedroom",
+   "items": [
+    {
+     "description": "2 Night Stands + 2 Lamps",
+     "qty": "1"
+    },
+    {
+     "description": "2 pillows",
+     "qty": "1"
+    },
+    {
+     "description": "Dressing table with mirror",
+     "qty": "1"
+    },
+    {
+     "description": "Rug 250cm x 300cm",
+     "qty": "1"
+    },
+    {
+     "description": "Wall Art",
+     "qty": "1"
+    },
+    {
+     "description": "Curtain blackout + Sheer",
+     "qty": "1"
+    },
+    {
+     "description": "Bed with Mattress 160cm x 200cm",
+     "qty": "1"
+    },
+    {
+     "description": "Ceiling Light",
+     "qty": "1"
+    },
+    {
+     "description": "Wallpaper",
+     "qty": "Lump sum"
+    },
+    {
+     "description": "Vanity vase with flowers",
+     "qty": "1"
+    },
+    {
+     "description": "Bathroom Accessory set",
+     "qty": "1"
+    }
+   ]
+  },
+  {
+   "name": "Living Room",
+   "items": [
+    {
+     "description": "Sofa bed with Coffee Table and 1 Arm chair",
+     "qty": "1"
+    },
+    {
+     "description": "TV unit 180cm x 170cm",
+     "qty": "1"
+    },
+    {
+     "description": "Wall clock",
+     "qty": "1"
+    },
+    {
+     "description": "Rug 230cm x 160cm",
+     "qty": "1"
+    },
+    {
+     "description": "Floor lamp",
+     "qty": "1"
+    },
+    {
+     "description": "Wall Art",
+     "qty": "4"
+    },
+    {
+     "description": "Curtain blackout + Sheer",
+     "qty": "1"
+    },
+    {
+     "description": "Wall panelling",
+     "qty": "Lump sum"
+    },
+    {
+     "description": "Ceiling Light",
+     "qty": "1"
+    },
+    {
+     "description": "Dining Table with 4 Chairs",
+     "qty": "1"
+    },
+    {
+     "description": "Vase and table decor",
+     "qty": "6"
+    },
+    {
+     "description": "Plant with pot",
+     "qty": "1"
+    },
+    {
+     "description": "Wallpaper",
+     "qty": "Lump sum"
+    },
+    {
+     "description": "Grass",
+     "qty": "Lump sum"
+    },
+    {
+     "description": "Balcony Bistro Set",
+     "qty": "1"
+    },
+    {
+     "description": "Shoe cabinet",
+     "qty": "1"
+    },
+    {
+     "description": "Round Mirror",
+     "qty": "1"
+    },
+    {
+     "description": "Grass in balcony",
+     "qty": "1"
+    }
+   ]
+  }
+ ],
+ "photos": [
+  "../../public/bgs/UC_05990.JPG",
+  "../../public/bgs/UC_06048.JPG",
+  "../../public/bgs/UC_06123.JPG",
+  "../../public/bgs/UC_05990.JPG",
+  "../../public/bgs/UC_06048.JPG",
+  "../../public/bgs/UC_06123.JPG"
+ ]
+} };
+setRoom(index, change) {
+this.setState({ rooms: this.state.rooms.map((room, r) => (r === index ? { ...room, ...change(room) } : room)) });
+}
+renderVals() {
+const s = this.state;
+const client = this.clients[s.clientId] || null;
+const field = (key) => (event) => this.setState({ [key]: event.target.value });
+const itemCount = s.rooms.reduce((sum, room) => sum + room.items.length, 0);
+const photoPages = Math.ceil(s.photos.length / 6);
+const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+return {
+clientId: s.clientId,
+pickClient: (event) => this.setState({ clientId: event.target.value }),
+project: s.project,
+// The scope follows the project name until it is edited by hand.
+setProject: (event) => this.setState(s.scopeTouched
+? { project: event.target.value }
+: { project: event.target.value, scope: 'Interior Design for ' + event.target.value }),
+po: s.po, setPo: field('po'),
+scope: s.scope,
+setScope: (event) => this.setState({ scope: event.target.value, scopeTouched: true }),
+date: s.date, setDate: field('date'),
+inventorySummary: plural(s.rooms.length, 'room') + ', ' + plural(itemCount, 'item') + '. Items are numbered for you.',
+rooms: s.rooms.map((room, r) => ({
+name: room.name,
+legend: 'Room ' + (r + 1),
+setName: (e) => this.setRoom(r, () => ({ name: e.target.value })),
+remove: () => this.setState({ rooms: s.rooms.length > 1 ? s.rooms.filter((_, n) => n !== r) : s.rooms }),
+addItem: () => this.setRoom(r, (old) => ({ items: [...old.items, { description: '', qty: '1' }] })),
+items: room.items.map((item, i) => ({
+no: i + 1,
+description: item.description,
+qty: item.qty,
+descLabel: 'Item ' + (i + 1) + ' description',
+qtyLabel: 'Item ' + (i + 1) + ' quantity',
+removeLabel: 'Remove item ' + (i + 1),
+setDescription: (e) => this.setRoom(r, (old) => ({ items: old.items.map((it, n) => (n === i ? { ...it, description: e.target.value } : it)) })),
+setQty: (e) => this.setRoom(r, (old) => ({ items: old.items.map((it, n) => (n === i ? { ...it, qty: e.target.value } : it)) })),
+remove: () => this.setRoom(r, (old) => ({ items: old.items.length > 1 ? old.items.filter((_, n) => n !== i) : old.items }))
+}))
+})),
+addRoom: () => this.setState({ rooms: [...s.rooms, { name: '', items: [{ description: '', qty: '1' }] }] }),
+photoSummary: s.photos.length ? plural(s.photos.length, 'photo') + ', on ' + plural(photoPages, 'page') + '.' : 'No photos yet. The certificate can go without them.',
+photos: s.photos.map((src, i) => ({
+src,
+no: i + 1,
+label: 'Photo ' + (i + 1),
+removeLabel: 'Remove photo ' + (i + 1),
+remove: () => this.setState({ photos: s.photos.filter((_, n) => n !== i) })
+})),
+hasPhotos: s.photos.length > 0,
+previewNote: 'A4, ' + plural(2 + photoPages, 'page') + ', updates as you type',
+cert: { client, project: s.project, po: s.po, scope: s.scope, date: s.date, rooms: s.rooms, photos: s.photos }
+};
+}
+}
+</script>
+</body>
+</html>

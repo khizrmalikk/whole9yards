@@ -12,6 +12,12 @@ import {
   type QuotationItem,
   type QuotationStatus,
 } from "@/types/quotation";
+import {
+  CERTIFICATE_LIMITS,
+  type CertificateInput,
+  type CertificateRoom,
+  type CertificateStatus,
+} from "@/types/certificate";
 
 /* -------------------------------------------------------------------------- */
 /* Small coercers                                                             */
@@ -213,6 +219,92 @@ export function parseQuotationInput(
       items,
       vat: data.vat === undefined ? true : Boolean(data.vat),
       terms,
+    },
+  };
+}
+
+/* -------------------------------------------------------------------------- */
+/* Certificates                                                               */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Photo URLs are untrusted input: the PDF route fetches them on the server, so
+ * only accept https links on Vercel Blob's public host and drop everything
+ * else. The number is capped so one certificate can never pull in dozens of
+ * remote images.
+ */
+const BLOB_HOST_SUFFIX = ".public.blob.vercel-storage.com";
+
+function parsePhotos(value: unknown): string[] {
+  const raw = Array.isArray(value) ? value : [];
+  const photos: string[] = [];
+  for (const entry of raw) {
+    if (photos.length >= CERTIFICATE_LIMITS.maxPhotos) break;
+    if (typeof entry !== "string") continue;
+    const url = entry.trim();
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol === "https:" && parsed.hostname.endsWith(BLOB_HOST_SUFFIX)) {
+        photos.push(url);
+      }
+    } catch {
+      // Not a URL: ignore it.
+    }
+  }
+  return photos;
+}
+
+function parseRooms(value: unknown): CertificateRoom[] {
+  const raw = Array.isArray(value) ? value : [];
+  const rooms = raw.slice(0, CERTIFICATE_LIMITS.maxRooms).map((rawRoom): CertificateRoom => {
+    const room = (rawRoom ?? {}) as Record<string, unknown>;
+    const rawItems = Array.isArray(room.items) ? room.items : [];
+    const items = rawItems.slice(0, CERTIFICATE_LIMITS.maxItemsPerRoom).map((rawItem) => {
+      const item = (rawItem ?? {}) as Record<string, unknown>;
+      // Quantity is text: a number, or words such as "Lump sum". Default "1".
+      return {
+        description: text(item.description, 300),
+        qty: text(item.qty, 60) || "1",
+      };
+    });
+    return {
+      name: text(room.name, 120),
+      // Every room keeps at least one item.
+      items: items.length > 0 ? items : [{ description: "", qty: "1" }],
+    };
+  });
+  // There is always at least one room.
+  return rooms.length > 0 ? rooms : [{ name: "", items: [{ description: "", qty: "1" }] }];
+}
+
+export function parseCertificateInput(
+  body: unknown,
+): { ok: true; input: CertificateInput } | { ok: false; error: string } {
+  if (!body || typeof body !== "object") {
+    return { ok: false, error: "Nothing was sent." };
+  }
+  const data = body as Record<string, unknown>;
+
+  const status: CertificateStatus = data.status === "issued" ? "issued" : "draft";
+
+  const clientId =
+    typeof data.clientId === "string" && data.clientId.trim() ? data.clientId.trim() : null;
+  const invoiceId =
+    typeof data.invoiceId === "string" && data.invoiceId.trim() ? data.invoiceId.trim() : null;
+
+  return {
+    ok: true,
+    input: {
+      status,
+      clientId,
+      clientName: text(data.clientName, 255),
+      project: text(data.project, 255),
+      poRef: text(data.poRef, 100),
+      scope: text(data.scope, 500),
+      completionDate: isoDate(data.completionDate),
+      rooms: parseRooms(data.rooms),
+      photos: parsePhotos(data.photos),
+      invoiceId,
     },
   };
 }

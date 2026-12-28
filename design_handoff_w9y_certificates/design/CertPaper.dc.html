@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Certificate of completion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Neue Haas';font-weight:300;src:url(../../public/fonts/NeueHaasDisplayLight.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:400;src:url(../../public/fonts/NeueHaasDisplayRoman.ttf)}
+@font-face{font-family:'Neue Haas';font-weight:500;src:url(../../public/fonts/NeueHaasDisplayMediu.ttf)}
+body{margin:0}
+.inv-lines{border-collapse:separate;border-spacing:0;overflow:clip}
+</style>
+</helmet>
+<div style="display: flex; flex-direction: column; box-sizing: border-box; width: 794px; height: 1123px; background: #ffffff; color: #1b1a17; font-family: 'Neue Haas', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; line-height: 1.45; -webkit-font-smoothing: antialiased">
+
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding: 40px 56px 28px; background: #efeee9">
+<div>
+<img src="../../design_handoff_w9y_redesign/assets/mark-ink.svg" alt="The Whole 9 Yards" style="display: block; height: 36px; width: auto">
+<h1 style="margin: 30px 0 0; font-size: 40px; line-height: 1; letter-spacing: -0.035em; font-weight: 300">Certificate of Completion</h1>
+</div>
+<div style="text-align: right">
+<p style="margin: 0 0 8px; font-size: 16px; font-weight: 500">The Whole 9 Yards</p>
+<p style="margin: 0">Mrs Sana Malik</p>
+<p style="margin: 0">+971 50 156 2323</p>
+<p style="margin: 0">sana@thew9y.com</p>
+</div>
+</header>
+
+<section style="padding: 28px 56px 0">
+<p style="margin: 0; max-width: 640px; font-size: 15px; line-height: 1.5">All the interior design work assigned as per the terms for <span style="font-weight: 500">{{ project }}</span> is now completed. We hereby confirm that the quality of work meets the criteria as per your need.</p>
+</section>
+
+<section style="padding: 24px 56px 0">
+<h2 style="margin: 0 0 10px; font-size: 13px; font-weight: 500">Project details</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px">
+<dl style="display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 6px 12px; margin: 0; align-content: start">
+<dt style="color: #6f6c65">Customer name</dt><dd style="margin: 0; font-weight: 500">{{ clientName }}</dd>
+<dt style="color: #6f6c65">Project name</dt><dd style="margin: 0">{{ project }}</dd>
+<dt style="color: #6f6c65">Date of completion</dt><dd style="margin: 0">{{ date }}</dd>
+</dl>
+<dl style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 12px; margin: 0; align-content: start">
+<dt style="color: #6f6c65">PO ref. no.</dt><dd style="margin: 0">{{ po }}</dd>
+<dt style="color: #6f6c65">Scope of work</dt><dd style="margin: 0">{{ scope }}</dd>
+</dl>
+</div>
+</section>
+
+<section style="flex: 1 1 auto; padding: 28px 56px 0">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; align-items: start">
+<sc-for list="{{ rooms }}" as="room" hint-placeholder-count="2">
+<div>
+<h2 style="margin: 0 0 10px; font-size: 13px; font-weight: 500">{{ room.title }}</h2>
+<table class="inv-lines" style="width: 100%; text-align: left; font-size: 12.5px; line-height: 1.35">
+<thead>
+<tr>
+<th scope="col" style="width: 11%; padding: 0 10px 7px 0; border-bottom: 1px solid #1b1a17; font-size: 12px; font-weight: 500">No.</th>
+<th scope="col" style="width: 67%; padding: 0 10px 7px 0; border-bottom: 1px solid #1b1a17; font-size: 12px; font-weight: 500">Item description</th>
+<th scope="col" style="width: 22%; padding: 0 0 7px; border-bottom: 1px solid #1b1a17; font-size: 12px; font-weight: 500; text-align: right">Qty</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{ room.items }}" as="item" hint-placeholder-count="6">
+<tr>
+<td style="padding: 5px 10px 5px 0; border-bottom: 1px solid #dcdad2; vertical-align: top; color: #6f6c65; font-variant-numeric: tabular-nums">{{ item.no }}</td>
+<th scope="row" style="padding: 5px 10px 5px 0; border-bottom: 1px solid #dcdad2; vertical-align: top; font-weight: 400">{{ item.description }}</th>
+<td style="padding: 5px 0; border-bottom: 1px solid #dcdad2; vertical-align: top; text-align: right; font-variant-numeric: tabular-nums">{{ item.qty }}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-for>
+</div>
+</section>
+
+<footer style="display: flex; align-items: center; justify-content: space-between; padding: 18px 56px; background: #efeee9; font-size: 12px; color: #6f6c65">
+<span>thew9y.com</span>
+<span>{{ pageLabel }}</span>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cert":{"editor":null},"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+longDate(iso) {
+if (!iso) return '';
+const date = new Date(iso + 'T00:00:00');
+if (isNaN(date)) return iso;
+return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+// Six photos to a page. No photos means no photo page.
+pages(cert) {
+const photoPages = Math.ceil((cert.photos || []).length / 6);
+return { photoPages, total: 2 + photoPages };
+}
+example() {
+return {
+ "client": {
+  "name": "Stay by Latinem"
+ },
+ "project": "Apt 913 C CREST",
+ "po": "SPO-113S035-25-0032",
+ "scope": "Interior Design for Apt 913 C CREST",
+ "date": "2025-11-10",
+ "rooms": [
+  {
+   "name": "Master Bedroom",
+   "items": [
+    {
+     "description": "2 Night Stands + 2 Lamps",
+     "qty": "1"
+    },
+    {
+     "description": "2 pillows",
+     "qty": "1"
+    },
+    {
+     "description": "Dressing table with mirror",
+     "qty": "1"
+    },
+    {
+     "description": "Rug 250cm x 300cm",
+     "qty": "1"
+    },
+    {
+     "description": "Wall Art",
+     "qty": "1"
+    },
+    {
+     "description": "Curtain blackout + Sheer",
+     "qty": "1"
+    },
+    {
+     "description": "Bed with Mattress 160cm x 200cm",
+     "qty": "1"
+    },
+    {
+     "description": "Ceiling Light",
+     "qty": "1"
+    },
+    {
+     "description": "Wallpaper",
+     "qty": "Lump sum"
+    },
+    {
+     "description": "Vanity vase with flowers",
+     "qty": "1"
+    },
+    {
+     "description": "Bathroom Accessory set",
+     "qty": "1"
+    }
+   ]
+  },
+  {
+   "name": "Living Room",
+   "items": [
+    {
+     "description": "Sofa bed with Coffee Table and 1 Arm chair",
+     "qty": "1"
+    },
+    {
+     "description": "TV unit 180cm x 170cm",
+     "qty": "1"
+    },
+    {
+     "description": "Wall clock",
+     "qty": "1"
+    },
+    {
+     "description": "Rug 230cm x 160cm",
+     "qty": "1"
+    },
+    {
+     "description": "Floor lamp",
+     "qty": "1"
+    },
+    {
+     "description": "Wall Art",
+     "qty": "4"
+    },
+    {
+     "description": "Curtain blackout + Sheer",
+     "qty": "1"
+    },
+    {
+     "description": "Wall panelling",
+     "qty": "Lump sum"
+    },
+    {
+     "description": "Ceiling Light",
+     "qty": "1"
+    },
+    {
+     "description": "Dining Table with 4 Chairs",
+     "qty": "1"
+    },
+    {
+     "description": "Vase and table decor",
+     "qty": "6"
+    },
+    {
+     "description": "Plant with pot",
+     "qty": "1"
+    },
+    {
+     "description": "Wallpaper",
+     "qty": "Lump sum"
+    },
+    {
+     "description": "Grass",
+     "qty": "Lump sum"
+    },
+    {
+     "description": "Balcony Bistro Set",
+     "qty": "1"
+    },
+    {
+     "description": "Shoe cabinet",
+     "qty": "1"
+    },
+    {
+     "description": "Round Mirror",
+     "qty": "1"
+    },
+    {
+     "description": "Grass in balcony",
+     "qty": "1"
+    }
+   ]
+  }
+ ],
+ "photos": [
+  "../../public/bgs/UC_05990.JPG",
+  "../../public/bgs/UC_06048.JPG",
+  "../../public/bgs/UC_06123.JPG",
+  "../../public/bgs/UC_05990.JPG",
+  "../../public/bgs/UC_06048.JPG",
+  "../../public/bgs/UC_06123.JPG"
+ ]
+};
+}
+renderVals() {
+const cert = this.props.cert ?? this.example();
+return {
+project: cert.project || '\u2014',
+clientName: (cert.client && cert.client.name) || 'Choose a client',
+date: this.longDate(cert.date) || '\u2014',
+po: cert.po || '\u2014',
+scope: cert.scope || '\u2014',
+// Items are numbered 1, 2, 3 within each room.
+rooms: cert.rooms.map((room) => ({
+title: (room.name || 'Room') + ' inventory',
+items: room.items.map((item, i) => ({ no: i + 1, description: item.description, qty: item.qty }))
+})),
+pageLabel: 'Page 1 of ' + this.pages(cert).total
+};
+}
+}
+</script>
+</body>
+</html>
