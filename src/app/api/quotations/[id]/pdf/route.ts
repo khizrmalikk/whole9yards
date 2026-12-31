@@ -52,6 +52,7 @@ export async function GET(_request: Request, { params }: Context) {
     });
   } catch (error) {
     console.error("[api/quotations/pdf] render failed:", error);
-    return NextResponse.json({ error: "Could not make the PDF." }, { status: 500 });
+    const detail = error instanceof Error ? error.message : String(error);
+    return NextResponse.json({ error: "Could not make the PDF.", detail }, { status: 500 });
   }
 }
