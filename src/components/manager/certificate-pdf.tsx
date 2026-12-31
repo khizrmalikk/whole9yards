@@ -10,6 +10,7 @@ import {
 import {
   certLongDate,
   certificateToPaperData,
+  certificateTotalPages,
   chunkPhotos,
   type CertificatePaperData,
 } from "@/lib/certificate-paper";
@@ -140,11 +141,15 @@ const styles = StyleSheet.create({
 
 const INV_COLS = { no: "11%", description: "67%", qty: "22%" } as const;
 
-function Footer() {
+// The page number is computed ahead of time and passed in, rather than using
+// @react-pdf's dynamic `render={({ pageNumber, totalPages }) => …}` callback:
+// that callback is broken in @react-pdf/renderer 4.9.2 and silently renders
+// nothing, which (inside this absolutely-positioned band) blanks the whole page.
+function Footer({ pageLabel }: { pageLabel: string }) {
   return (
     <View style={styles.footer} fixed>
       <Text>thew9y.com</Text>
-      <Text render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`} />
+      <Text>{pageLabel}</Text>
     </View>
   );
 }
@@ -211,6 +216,7 @@ function CertificateDocument({
 }) {
   const project = data.project || DASH;
   const photoPages = chunkPhotos(data.photos);
+  const totalPages = certificateTotalPages(data.photos.length);
 
   return (
     <Document title={`Certificate of Completion ${data.project}`.trim()} author={studio.name}>
@@ -264,7 +270,7 @@ function CertificateDocument({
           </View>
         </View>
 
-        <Footer />
+        <Footer pageLabel={`Page 1 of ${totalPages}`} />
       </Page>
 
       {/* Photo pages: six to a page */}
@@ -297,7 +303,7 @@ function CertificateDocument({
               </View>
             ))}
           </View>
-          <Footer />
+          <Footer pageLabel={`Page ${2 + pageIndex} of ${totalPages}`} />
         </Page>
       ))}
 
@@ -334,7 +340,7 @@ function CertificateDocument({
             </View>
           </View>
         </View>
-        <Footer />
+        <Footer pageLabel={`Page ${totalPages} of ${totalPages}`} />
       </Page>
     </Document>
   );

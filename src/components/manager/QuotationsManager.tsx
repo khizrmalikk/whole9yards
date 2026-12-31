@@ -342,11 +342,11 @@ function QuotationRow({
         ROW_GRID,
       )}
     >
-      <div className="min-w-0">
+      <div className="min-w-0 overflow-hidden">
         <button
           type="button"
           onClick={onOpen}
-          className="block truncate text-left font-medium hover:text-walnut"
+          className="block max-w-full truncate text-left font-medium hover:text-walnut"
         >
           Quotation {quotation.number}
         </button>
