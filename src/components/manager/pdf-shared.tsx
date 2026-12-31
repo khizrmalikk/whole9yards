@@ -1,6 +1,6 @@
-import path from "path";
 import { Font, G, Path, Svg } from "@react-pdf/renderer";
 import { LOGO_MARK_PATHS } from "@/components/site/Logo";
+import { site } from "@/lib/site";
 
 /**
  * Pieces shared by the invoice and quotation PDFs: the brand colours, the
@@ -23,13 +23,19 @@ export const pt = (px: number) => px * S;
 let fontsRegistered = false;
 export function registerFonts() {
   if (fontsRegistered) return;
-  const dir = path.join(process.cwd(), "public", "fonts");
+  // Register the fonts by URL, not by filesystem path. On Vercel the `public`
+  // folder is served by the CDN but is NOT part of the serverless function's
+  // filesystem, so reading the .ttf files from disk at render time throws and
+  // the PDF never renders ("Could not make the PDF."). Fetching them from the
+  // CDN works in every environment. The files live in public/fonts and are
+  // therefore served at /fonts.
+  const base = site.url;
   Font.register({
     family: "Neue Haas",
     fonts: [
-      { src: path.join(dir, "NeueHaasDisplayLight.ttf"), fontWeight: 300 },
-      { src: path.join(dir, "NeueHaasDisplayRoman.ttf"), fontWeight: 400 },
-      { src: path.join(dir, "NeueHaasDisplayMediu.ttf"), fontWeight: 500 },
+      { src: `${base}/fonts/NeueHaasDisplayLight.ttf`, fontWeight: 300 },
+      { src: `${base}/fonts/NeueHaasDisplayRoman.ttf`, fontWeight: 400 },
+      { src: `${base}/fonts/NeueHaasDisplayMediu.ttf`, fontWeight: 500 },
     ],
   });
   // Long lines must not be broken mid-word by the layout.
