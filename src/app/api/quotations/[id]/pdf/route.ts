@@ -53,6 +53,7 @@ export async function GET(_request: Request, { params }: Context) {
   } catch (error) {
     console.error("[api/quotations/pdf] render failed:", error);
     const detail = error instanceof Error ? error.message : String(error);
-    return NextResponse.json({ error: "Could not make the PDF.", detail }, { status: 500 });
+    const build = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "local";
+    return NextResponse.json({ error: "Could not make the PDF.", detail, build }, { status: 500 });
   }
 }

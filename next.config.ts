@@ -15,6 +15,16 @@ const nextConfig: NextConfig = {
     "fontkit",
   ],
 
+  // Even with pdfkit external, Vercel's file tracer doesn't follow pdfkit's
+  // internal require("./standard-fonts/<Name>.cjs") / sRGB ICC loads, so those
+  // data files are left out of the serverless bundle and the standard fonts
+  // still fail to load. Force pdfkit's runtime files into each PDF route.
+  outputFileTracingIncludes: {
+    "/api/invoices/[id]/pdf": ["./node_modules/pdfkit/js/**/*"],
+    "/api/quotations/[id]/pdf": ["./node_modules/pdfkit/js/**/*"],
+    "/api/certificates/[id]/pdf": ["./node_modules/pdfkit/js/**/*"],
+  },
+
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
