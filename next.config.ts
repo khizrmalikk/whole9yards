@@ -1,7 +1,19 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["@supabase/supabase-js", "@react-pdf/renderer"],
+  // @react-pdf/renderer draws PDFs with pdfkit, which loads its standard-14
+  // fonts (Helvetica, etc.) via require("./standard-fonts/…") relative to its
+  // own package. If pdfkit is bundled into the serverless function that
+  // relative require breaks and every PDF fails with
+  // 'Cannot load the standard font "Helvetica" from pdfkit's package directory'.
+  // Mark pdfkit (and fontkit) external so they are loaded from node_modules at
+  // runtime, where those files resolve.
+  serverExternalPackages: [
+    "@supabase/supabase-js",
+    "@react-pdf/renderer",
+    "pdfkit",
+    "fontkit",
+  ],
 
   images: {
     formats: ["image/avif", "image/webp"],
